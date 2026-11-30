@@ -1,0 +1,1 @@
+{"name": "万盤遊戯", "short_name": "万盤遊戯", "display": "standalone", "start_url": "./", "background_color": "#003c47", "theme_color": "#003c47", "icons": [{"src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
