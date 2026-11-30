@@ -4640,7 +4640,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     perpetualCheck: 'loss',      // 連続王手の千日手は王手をかけた側の負け
     noProgressLimit: 400,        // メタ規則（原作になし）：捕獲・成り・打ちのない手が続いた場合の安全網
     maxPlies: 600,               // メタ規則：総手数の上限
-    winText: '王を詰ませる。取った駒は打てる'
+    winText: '王を詰ませる'
   });
 })(globalThis.IB = globalThis.IB || {});
 
@@ -4663,7 +4663,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     noProgressCaptureOnly: true, // 60回合（120手）駒を取らなければ引き分け
     noProgressLimit: 120,
     maxPlies: 600,
-    winText: '将を詰ませる。王同士の対面は禁止'
+    winText: '将を詰ませる'
   });
 })(globalThis.IB = globalThis.IB || {});
 
@@ -4689,7 +4689,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     captureResolution: 'remove', royalPolicy: 'checkmate', stalemate: 'draw',
     counting: 'makruk',         // 盤の名誉（64）・駒の名誉（8〜64）
     repetition: 3, noProgressLimit: 300, maxPlies: 600, // 50手ルールなし（数えが代わり）。300手はメタ規則
-    winText: '詰みで勝ち。数えの上限で引き分け'
+    winText: '詰みで勝ち'
   });
   IB.defineStage({
     id: 'sittuyin', name: 'シットゥイン盤', origin: 'シットゥイン',
@@ -4713,7 +4713,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     pass: true,                 // パスあり（王手されているときは不可）
     bikjang: true,              // 王同士が向かい合ったら、手番側は解消するかパス（引き分け）
     repetition: 3, perpetualCheck: 'loss', noProgressCaptureOnly: true, noProgressLimit: 100, maxPlies: 600,
-    winText: '将を詰ませる。パスあり'
+    winText: '将を詰ませる'
   });
   IB.defineStage({
     id: 'minishogi', name: 'ミニ将棋盤', origin: '5五将棋', category: 'small',
@@ -4722,7 +4722,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
       nodeName: function (x, y, files, ranks) { return (files - x) + KAN[ranks - 1 - y]; } },
     setupDepth: 2, requiresRoyal: true, captureResolution: 'hand', royalPolicy: 'checkmate', stalemate: 'loss',
     repetition: 4, perpetualCheck: 'loss', repetitionLoser: 'first', noProgressLimit: 300, maxPlies: 400,
-    winText: '王を詰ませる。取った駒は打てる'
+    winText: '王を詰ませる'
   });
 })(globalThis.IB = globalThis.IB || {});
 
@@ -4763,7 +4763,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     repetition: 3,
     noProgressLimit: 30, noProgressKingsOnly: true, // ロシア式：15手のあいだ双方がキング（成った駒）だけを動かし、取りもなければ引き分け（決定49）
     maxPlies: 600,
-    winText: '相手の駒を取り尽くすか、動けなくする。取れるときは必ず取る'
+    winText: '相手の駒を取り尽くすか、動けなくする'
   });
 })(globalThis.IB = globalThis.IB || {});
 
@@ -4812,7 +4812,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     repetition: 3,
     noProgressLimit: 30, noProgressKingsOnly: true, // ロシア式の引き分け：15手のあいだ取りもなく、キング（成った駒）だけが動いた（決定49）
     maxPlies: 600,
-    winText: '駒を全部取らせるか、動けなくなる。取れるときは必ず取る'
+    winText: '駒を全部取らせるか、動けなくなる'
   });
 })(globalThis.IB = globalThis.IB || {});
 
@@ -4838,7 +4838,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     stallMajority: true,         // 膠着（繰り返し・進展なし）したら盤上の駒の多い側の勝ち（原作の地域差の規則「壁を作られたら駒の多い方の勝ち」。仕様決定42）
     noProgressLimit: 60,
     maxPlies: 400,
-    winText: '相手の駒を取り尽くす（中央のマスでは取られない）。膠着したら駒の多い側の勝ち'
+    winText: '相手の駒を取り尽くす。膠着したら駒の多い側の勝ち'
   });
 })(globalThis.IB = globalThis.IB || {});
 
