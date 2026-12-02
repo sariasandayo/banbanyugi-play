@@ -519,7 +519,7 @@ body.in-menu{background:var(--felt-lo)}
 .ttl.tall .ttl-in{padding-top:max(7vh,36px)}
 .ttl-scene{position:relative;flex:1;align-self:stretch;margin:6px -16px 10px;min-height:220px}
 .ttl-scene .scene{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 88%,transparent)}
-.ttl.wide .ttl-scene{margin:0 -16px;-webkit-mask-image:none;mask-image:none}
+.ttl.wide .ttl-scene{margin:0 -16px;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}   /* 枠が正方形に近いと、静物の上下の端が直線で見えるので上下もぼかす */
 .ttl.wide .ttl-scene .scene{-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 60%,transparent 100%)}
 .ttl.wide .ttl-in{padding-top:max(5vh,24px)}
 .ttl.wide .logo-h{width:min(70vw,620px)}
@@ -615,8 +615,6 @@ body.in-menu{background:var(--felt-lo)}
 .rules-ov .ro-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 0 10px;background:var(--felt)}
 .rules-ov .ro-h h2{margin:0;font-size:20px}
 .rules-ov .ro-x{min-height:40px;padding:4px 16px;border-radius:999px;border:1.5px solid var(--gold-hi);background:transparent;color:var(--gold-hi);font-weight:700;cursor:pointer}
-.rules-ov .ro-tabs{flex-wrap:wrap}
-.rules-ov .ro-tabs button{flex:1 1 auto;padding:6px 10px}
 .rules-ov .note{color:var(--ivory-t);opacity:.75;font-size:13px}
 /* 準備画面の初期配置 */
 
@@ -845,10 +843,6 @@ body.in-menu>.wrap{display:none}
 .pv-chg b{background:#fff4dc;color:#8a2a12}
 /* 勝ち方・取り方の札（胡桃の板に真鍮の札） */
 
-.cond-h{display:inline-flex;align-items:center;gap:4px;padding:1px 8px 1px 6px;border-radius:3px;background:linear-gradient(180deg,#f6dd96,#d3a64a 50%,#9b7024);color:#2a1a08;font:800 12.5px/1.4 var(--mincho);letter-spacing:.1em;box-shadow:0 1px 0 rgba(0,0,0,.4)}
-.cond.cap .cond-h{background:linear-gradient(180deg,#e9a184,#b8452a 50%,#7a2412);color:#fff4dc}
-.cond-h svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.cond.win .cond-h svg path:first-child{fill:currentColor;fill-opacity:.25}
 
 .cond[aria-expanded=true]{border-color:#f0d690;box-shadow:0 0 0 2px #f0d690}
 .cond-pop{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:12;padding:var(--s3) var(--s4);border-radius:var(--r-card);background:var(--paper);color:var(--paper-ink);border:3px solid #5e3a22;box-shadow:inset 0 0 0 1px #c9a24a,0 10px 24px rgba(0,0,0,.55);font-size:14px;line-height:1.55}
@@ -881,15 +875,12 @@ html.stage .hd{clip-path:none;box-shadow:0 8px 10px -6px rgba(0,0,0,.55)}
 /* 勝ち方（全文）と、取り方・引き分け負け（押すと開く） */
 .conds{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);grid-template-columns:1fr 1fr}
 
-.cond-win .cond-h{flex:none}
 .cond-wt{font:700 13.5px/1.4 var(--mincho);letter-spacing:.02em}
 .cond{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:74px;padding:7px 10px 7px;text-align:left;border:1px solid #b88a36;border-radius:var(--r-card);cursor:pointer;color:#f4ebd3;overflow:hidden;
   background:var(--tex-grain),linear-gradient(#5e3a22,#3a2213);background-size:300px 300px,100% 100%;box-shadow:inset 0 1px 0 rgba(255,230,180,.25),0 3px 6px rgba(0,0,0,.35);height:40px;flex-direction:row;align-items:center;justify-content:space-between;padding:0 10px}
 .cond .chev{width:14px;height:14px;fill:none;stroke:#e9cc85;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .cond[aria-expanded=true] .chev{transform:rotate(180deg)}
-.cond.end .cond-h{background:linear-gradient(180deg,#d9d2c0,#a59c86 50%,#6f6754);color:#1e1a12}
 .cond-pop.end>b{color:#4a4436}
-.cond .cond-h{white-space:nowrap;letter-spacing:.04em}
 /* 勝利条件：押せる札ではなく、羅紗の上に金の飾り罫で掲げる見出し */
 .cond-win{grid-column:1/-1;display:flex;align-items:center;gap:var(--s2);min-height:48px;padding:6px 10px;border:1px solid #c9a24a;border-radius:var(--r-card);color:#fff4dc;
   background:linear-gradient(90deg,rgba(201,162,74,.28),rgba(201,162,74,.08)),var(--tex-grain),linear-gradient(#5e3a22,#3a2213);background-size:100% 100%,300px 300px,100% 100%;box-shadow:inset 0 1px 0 rgba(255,230,180,.3),0 3px 6px rgba(0,0,0,.35);display:block;min-height:0;padding:2px 0 4px;border:0;border-radius:0;background:none;box-shadow:none;text-align:center;color:#fff4dc}
@@ -915,10 +906,7 @@ html.stage body.in-menu::before{content:"";position:fixed;inset:0;pointer-events
   .rulepanel{display:flex!important;flex-direction:column;gap:var(--s3);height:calc(100dvh - 32px);position:sticky;top:var(--s4);padding:0 0 var(--s3);border:3px solid #5e3a22;border-radius:var(--r-card);background:var(--paper);color:var(--paper-ink);box-shadow:inset 0 0 0 1px #c9a24a,0 10px 24px rgba(0,0,0,.45);overflow:hidden}
   #rulepanel{flex:none;display:grid;gap:var(--s3);padding:0 var(--s4)}
   .rulepanel .rp-win{padding:var(--s2) var(--s2) var(--s3);margin:0 calc(-1 * var(--s4));background:var(--tex-grain),linear-gradient(#5e3a22,#3a2213);background-size:300px 300px,100% 100%;border-bottom:1px solid #c9a24a}
-  .rp-sec h3,.log-h{display:flex;align-items:center;gap:6px;margin:0 0 6px;font:800 15px var(--mincho);color:#3a2618;border-bottom:1px solid #c9b38a;padding-bottom:4px}
-  .rp-sec h3 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
-  .rp-sec.cap h3{color:#8a2a12}
-  .rp-sec ul{margin:0;padding-left:1.1em;display:grid;gap:5px;font-size:13.5px;line-height:1.55}
+  .log-h{display:flex;align-items:center;gap:6px;margin:0 0 6px;font:800 15px var(--mincho);color:#3a2618;border-bottom:1px solid #c9b38a;padding-bottom:4px}
   .rulepanel .log{display:flex!important;flex-direction:column;flex:1 1 0;min-height:120px;max-height:none;margin:0 var(--s4);padding:0;background:none;border-radius:0;overflow:hidden}
   .rulepanel .log ol{flex:1;overflow:auto;margin:0;padding-left:2.4em;columns:2;column-gap:16px;font-size:13.5px}
   .rulepanel .log ol:empty::before{content:"まだ指していません";display:block;margin-left:-2.4em;color:var(--paper-sub);font-size:13px}
@@ -935,7 +923,6 @@ html.stage body.in-menu::before{content:"";position:fixed;inset:0;pointer-events
 }
 @media(min-width:900px){
   .rules-dock .chg-box{margin:0 0 var(--s3)}
-  .rules-dock .ro-tabs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1)}
   .rules-dock .tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rulepanel .log ol:empty{padding-left:0}
   .rulepanel .log ol:empty::before{margin-left:0}
@@ -996,9 +983,8 @@ html,body{height:100%;font-family:var(--maru)}
 .gd-h{margin:var(--s5) 0 var(--s2);color:var(--gold-hi)}
 .gd-sec p,.gd-sec li{font:400 14px/1.75 var(--maru);margin:0}
 .gd-sec .note{font-size:12.5px;color:var(--paper-sub);opacity:1}
-.gd-flow,.gd-ul{margin:0;padding-left:1.4em;display:grid;gap:var(--s2)}
+.gd-flow{margin:0;padding-left:1.4em;display:grid;gap:var(--s2)}
 .gd-flow li::marker{font:700 13px var(--mincho);color:#8a5a2a}
-.gd-ul li::marker{color:#8a5a2a}
 .term-list{margin:var(--s5) 0 var(--s4);padding:var(--s3) var(--s4);background:rgba(0,0,0,.22);border:1px solid rgba(201,162,74,.5);border-radius:var(--r-card)}
 .term-list h2{color:var(--gold-hi)}
 .term-list dl{margin:0;display:grid;gap:var(--s2)}
@@ -1200,7 +1186,6 @@ html{-webkit-tap-highlight-color:transparent}
 .ser-final{text-align:center;margin:16px;color:#f4ebd3}.ser-final b{display:block;font:700 30px var(--mincho);color:#e8c46a}
 .ser-side{margin:0;color:#f4ebd3;font-size:14px}
 .ser-res em{display:block;font-style:normal}
-.rec-games .gm.loc{background:#5a4a2e;color:#f4ebd3;display:grid;place-items:center}.rec-games .gm.loc b{font:700 12px/1 var(--mincho)}
 /* オンライン対戦（仕様決定103） */
 .net-in,.net-lobby{padding:12px 16px;display:grid;gap:12px;color:#f4ebd3}
 .net-in .go.big{display:grid;gap:4px;padding:14px}.net-in .go small{font:400 12px var(--maru);opacity:.85}
@@ -1209,7 +1194,7 @@ html{-webkit-tap-highlight-color:transparent}
 .net-note{font-size:12.5px;opacity:.8;margin:0}.net-err{background:rgba(160,40,20,.85);color:#fff;padding:8px 10px;border-radius:4px;margin:0;font-size:13.5px}
 .net-wait{opacity:.85}.net-code{display:grid;justify-items:center;gap:2px;padding:10px;border:1px solid rgba(232,196,106,.5);border-radius:6px;background:rgba(0,0,0,.2)}
 .net-code b{font:700 44px/1.1 var(--mincho);letter-spacing:.2em;color:#e8c46a}.net-code small,.net-code span{font-size:12.5px;opacity:.85}
-.net-peer{margin:0;font-size:13.5px;opacity:.9}.net-score{text-align:center;font:700 16px var(--mincho)}.net-score b{font-size:22px;color:#e8c46a}.net-score small{display:block;font:400 12px var(--maru);opacity:.85}
+.net-score{text-align:center;font:700 16px var(--mincho)}.net-score b{font-size:22px;color:#e8c46a}.net-score small{display:block;font:400 12px var(--maru);opacity:.85}
 .net-rows{display:grid;gap:8px}.net-rows .orow{display:flex;align-items:center;gap:8px}.net-rows .orow>span{flex:none;width:3.2em;font:700 14px var(--mincho)}
 .net-v{flex:1;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700}.net-v small{font-weight:400;font-size:11.5px;opacity:.8;width:100%}.net-v svg{width:26px;height:26px}
 .net-clock{margin:0;font-size:12.5px;opacity:.85}
@@ -1238,9 +1223,6 @@ html{-webkit-tap-highlight-color:transparent}
 .credits h3{margin:10px 0 2px;font:700 14px var(--mincho);color:#7a2531}.credits h3:first-child{margin-top:0}
 .credits ul{margin:0;padding:0;list-style:none}.credits li{padding-left:1em;text-indent:-1em}.credits li::before{content:"・"}
 /* 取り方・引き分け負けのボタン：板の中にさらに札を置かない（枠が二重に見えた。仕様決定109） */
-.cond .cond-h,.cond.cap .cond-h,.cond.end .cond-h{padding:0;background:none;box-shadow:none;border-radius:0;color:#f4ebd3;font:700 14px/1.4 var(--mincho);letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.55)}
-.cond .cond-h svg{width:16px;height:16px}
-.cond.cap .cond-h svg{color:#f09a78}.cond.end .cond-h svg{color:#d9d2c0}
 /* 駒の説明の札：高さをそろえる。動けないときは2行目に並べる（仕様決定109） */
 .info .pi-tag{height:21px;min-height:0;font-size:11.5px;padding:0 7px}
 .info .pi-tags2{display:flex;gap:4px;margin:0;min-width:0}.info:has(.pi-tags2){align-content:start}
@@ -1440,7 +1422,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
   IB.defineStage = function (stage) { IB.stages[stage.id] = stage; };
 
   // ------------------------------------------------------------
-  // 盤（現段階は格子盤。将来は交点盤・六角盤も同じインターフェースで追加）
+  // 盤（格子盤。六角の盤・モリス盤も同じ形で作る。バックギャモン盤は bg.js）
   // ------------------------------------------------------------
   IB.buildBoard = function (spec) {
     if (spec.hex) return IB.buildHexBoard(spec);
@@ -1583,7 +1565,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     var step = function (i, dx, dy) {
       if (i < 0) return -1;
       var t = nb[i * 9 + dk(dx, dy)];
-      if (t >= 0 || !(spec.diagCompose || IB.morrisDiag) || dx === 0 || dy === 0) return t;
+      if (t >= 0 || !spec.diagCompose || dx === 0 || dy === 0) return t;
       var a = lineStep(lineStep(i, 0, dy), dx, 0);
       return a >= 0 ? a : lineStep(lineStep(i, dx, 0), 0, dy);
     };
@@ -1677,7 +1659,6 @@ body{line-break:strict;hanging-punctuation:allow-end}
     this.uid = 1;
     this.lastTo = -1;
     this.placing = [0, 0]; // 手元から置く段階の残り枚数（モリス軍）
-    this.passes = 0; // パスの数（試験用の passNotCounted で使う。戻すときに undefined が 0 にならないよう最初から 0）
     this.agonTrap = [[], []]; // アゴンの挟みで、次の手番で移さなければならない駒のマス
     this.exile = [[], []]; // 取られたアゴンの護衛（持ち主が次の手番で外周へ戻す。仕様決定48）
   }
@@ -1756,7 +1737,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     return def.terrain || null;
   };
   // タフル盤の隅（隅へ逃げる流派：隅には守りの王だけが入れ、隅は挟みの相方になる）
-  Position.prototype.taflCornerOn = function () { return !!(this.stage.cornerEscape || IB.taflCorner); };
+  Position.prototype.taflCornerOn = function () { return !!this.stage.cornerEscape; };
   Position.prototype.isCorner = function (n) { var b = this.board, x = b.X[n], y = b.Y[n]; return (x === 0 || x === b.files - 1) && (y === 0 || y === b.ranks - 1); };
   Position.prototype.terrainOk = function (def, node, side, piece) {
     // タフル盤の玉座：守り側（後手）の王だけが入れる。空いていれば通り抜けはできる
@@ -1939,23 +1920,6 @@ body{line-break:strict;hanging-punctuation:allow-end}
     }
     return out;
   };
-  // 駒が to に着いたとき、side の駒との間に挟まれる相手のリバーシの石（石だけの列。from は空いたものとみなす）
-  Position.prototype.discFlips = function (to, side, from) {
-    var b = this.board, sq = this.sq, out = [], DD = b.D8 || D8;
-    for (var d = 0; d < DD.length; d++) {
-      var x = b.X[to], y = b.Y[to], run = [], ok = false, cur = to;
-      for (;;) {
-        x += DD[d][0]; y += DD[d][1];
-        var n = b.graph ? (cur = ray(b, cur, DD[d][0], DD[d][1], 1)) : b.at(x, y); if (n < 0 || n === from) break;
-        var q = sq[n]; if (!q) break;
-        if (q.owner === side) { ok = true; break; }
-        if (!q.def.flags.reversi) break;
-        run.push(n);
-      }
-      if (ok && run.length) for (var r = 0; r < run.length; r++) if (out.indexOf(run[r]) < 0) out.push(run[r]);
-    }
-    return out;
-  };
   // 囲碁盤：side の連（縦横につながった同じ持ち主の駒。駒の種類は問わない）のうち、呼吸点（縦横に接する空きマス）が0のものの駒のマス
   var D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   Position.prototype.groupAt = function (start) {
@@ -2119,12 +2083,12 @@ body{line-break:strict;hanging-punctuation:allow-end}
     // モリス盤では線の上だけ（斜めの線がない所の「縦1歩＋横1歩」＝決定59は、ほかの軍の駒のためのもの。モリスの石には使わない）
     else for (var d = 0; d < D.length; d++) add(lray(b, from, D[d][0], D[d][1], 1));
   };
-  var MILL_AXES2 = [[1, 0], [0, 1]], MILL_AXES4 = [[1, 0], [0, 1], [1, 1], [1, -1]];
+  var MILL_AXES2 = [[1, 0], [0, 1]];
   // そのマスに着いたときに縦か横にちょうど3枚並ぶか（自軍のモリスの駒だけを数える。動いた元のマスは空き）
   Position.prototype.formsMill = function (to, side, from) {
     var b = this.board, sq = this.sq;
     var own = function (n) { return n >= 0 && n !== from && (n === to || (sq[n] && sq[n].owner === side && sq[n].def.flags.mill)); };
-    var axes = b.axes || (IB.millDiag ? MILL_AXES4 : MILL_AXES2);
+    var axes = b.axes || MILL_AXES2;
     for (var a = 0; a < axes.length; a++) {
       var n = 1;
       for (var k = 1; own(lray(b, to, axes[a][0], axes[a][1], k)); k++) n++;
@@ -2138,7 +2102,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     if (!q) return false;
     if (q.def.flags.mill) return this.formsMill(i, q.owner, -1);
     // モリス以外の駒は「ミル相当の並び」：縦か横に同じ持ち主の駒が3枚以上続く（仕様決定47）
-    var b = this.board, sq = this.sq, o = q.owner, axes = b.axes || (IB.millDiag ? MILL_AXES4 : MILL_AXES2);
+    var b = this.board, sq = this.sq, o = q.owner, axes = b.axes || MILL_AXES2;
     for (var a = 0; a < axes.length; a++) {
       var n = 1, k, c;
       for (k = 1; (c = lray(b, i, axes[a][0], axes[a][1], k)) >= 0 && sq[c] && sq[c].owner === o; k++) n++;
@@ -2189,7 +2153,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     for (var j = 0; j < list.length; j++) out.push(Object.assign({}, m, { cap: list[j], caps: [list[j]], mill: true }));
   };
 
-  // ---------------- アゴン軍：隣のマスへ1つ（中心から遠ざからない）。挟んだ相手の駒を盤の一番外の輪へ追い出す ----------------
+  // ---------------- アゴン軍：隣のマスへ1つ（中心から遠ざからない）。挟んだ相手の駒はその場に残り、持ち主が次の手番で外周へ移す（仕様決定36） ----------------
   Position.prototype.ring = function (i) {
     var b = this.board;
     if (b.ring) return b.ring(i);
@@ -2207,16 +2171,6 @@ body{line-break:strict;hanging-punctuation:allow-end}
       caps.push(t);
     }
     return caps;
-  };
-  // 追い出し先：一番外の輪の空いたマスのうち、その駒にいちばん近いマス（原作は取った側が外周のどこかを選ぶ。簡略化）
-  Position.prototype.agonPushTo = function (t, taken) {
-    var b = this.board, best = -1, bd = Infinity, outer = this.ring(0);
-    for (var i = 0; i < b.size; i++) {
-      if (this.sq[i] || taken.indexOf(i) >= 0 || this.ring(i) !== outer) continue;
-      var dd = Math.abs(b.X[i] - b.X[t]) + Math.abs(b.Y[i] - b.Y[t]);
-      if (dd < bd) { bd = dd; best = i; }
-    }
-    return best;
   };
   Position.prototype.agonPost = function (from, p, out, n0) {
     var sq = this.sq;
@@ -2372,7 +2326,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     if (this.stage.safeCenter && at === this.board.center) return false;
     // 五目並べ盤：両軍が置き終えるまでは駒を取れない（先に置き終えた側だけが取れる偏りを防ぐ）
     if (this.stage.noCaptureWhilePlacing && (this.placing[0] || this.placing[1])) return false;
-    return !(this.stage.royalPolicy === 'tafl' && e.def.royal > 0 && !((this.stage.attackerKingPlain || IB.taflAttackerKingPlain) && e.owner === 0));
+    return !(this.stage.royalPolicy === 'tafl' && e.def.royal > 0 && !(this.stage.attackerKingPlain && e.owner === 0));
   };
   // 挟みの利き：p が縦横に動いて t の隣に着き、反対側に味方がいれば t に利いている
   Position.prototype.custodianAttacks = function (from, p, t) {
@@ -2491,7 +2445,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
   Position.prototype.dropMoves = function (side, out) {
     var hand = this.hands[side];
     if (!hand.length) return;
-    var b = this.board, sq = this.sq, seen = {}, ownOnBoard = false, anyFlip = false, freeCand = IB.reversiFree ? [] : null; // reversiFree：試験用（置ける所がなければ空きマスに自由に置ける）
+    var b = this.board, sq = this.sq, seen = {}, ownOnBoard = false;
     for (var oi = 0; oi < sq.length; oi++) if (sq[oi] && sq[oi].owner === side) { ownOnBoard = true; break; }
     for (var h = 0; h < hand.length; h++) {
       var def = hand[h];
@@ -2510,19 +2464,10 @@ body{line-break:strict;hanging-punctuation:allow-end}
         if (!this.hasFuture(def, t, side)) continue;          // 行き所のない駒は打てない
         if (nifuFiles && nifuFiles[b.X[t]]) continue;         // 二歩（原作の歩兵だけ）
         var dm = { from: -1, to: t, cap: -1, promo: null, kind: 'drop', drop: def.id };
-        if (def.flags.reversi) { var fl = this.reversiFlips(t, side, def); if (!fl.length && (ownOnBoard || !this.placing[side])) { if (freeCand) freeCand.push(dm); continue; } if (fl.length) { dm.flips = fl; anyFlip = true; } } // 返せる所にだけ置ける（盤上に自分の駒がなければ返さずに置ける）
+        if (def.flags.reversi) { var fl = this.reversiFlips(t, side, def); if (!fl.length && (ownOnBoard || !this.placing[side])) continue; if (fl.length) dm.flips = fl; } // 返せる所にだけ置ける（置く段階の盤で、盤上に自分の駒がないときだけ返さずに置ける。仕様決定31）
         if (def.flags.goStone && !this.stage.go) { var gcs = this.goStoneCaps(t, side); if (gcs === null) continue; if (gcs.length) { dm.caps = gcs; dm.cap = gcs[0]; } } // 囲碁軍の石（囲碁盤では盤の規則で取る）
         if (def.flags.mill) this.millVariants(out, dm, def, side); else out.push(dm);
       }
-    }
-    if (freeCand && freeCand.length && !anyFlip) for (var fc = 0; fc < freeCand.length; fc++) {
-      if (IB.reversiFree === 'opp' || IB.reversiFree === 'oppadj') freeCand[fc] = Object.assign({}, freeCand[fc], { opp: true });
-      if (IB.reversiFree === 'adj' || IB.reversiFree === 'oppadj') { // 試験用：自分の駒の隣（8方向）の空きマスだけ
-        var ft = freeCand[fc].to, adj = false;
-        for (var fx = -1; fx <= 1 && !adj; fx++) for (var fy = -1; fy <= 1; fy++) { var fn = b.at(b.X[ft] + fx, b.Y[ft] + fy); if (fn >= 0 && fn !== ft && sq[fn] && sq[fn].owner === side) { adj = true; break; } }
-        if (!adj) continue;
-      }
-      out.push(freeCand[fc]);
     }
   };
 
@@ -2834,7 +2779,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
       out = out.filter(function (m) {
         if (m.kind === 'pass') return true;
         var u = me.make(m, true), bad;
-        if (m.flips || u.dflips || m.pushTo !== undefined || m.kind === 'castle') bad = me.deadGroups(side).length > 0;
+        if (m.flips || m.kind === 'castle') bad = me.deadGroups(side).length > 0;
         else bad = !!me.sq[m.to] && me.sq[m.to].owner === side && me.groupAt(m.to).libs.length === 0;
         if (!bad && u.goCaps && prevKey && me.computeKey() === prevKey) bad = true; // コウは取る手でしか起きない
         me.unmake(u, true);
@@ -2842,10 +2787,10 @@ body{line-break:strict;hanging-punctuation:allow-end}
       });
     }
     // 石の道（仕様決定50）：石のあるマスにはリバーシの石を置けない
-    if (this.stn) { var stn = this.stn, sqq = this.sq; out = out.filter(function (m) {
+    if (this.stn) { var stn = this.stn; out = out.filter(function (m) {
       if (m.to < 0 || m.kind === 'claim' || m.kind === 'declare') return true;
       if (m.kind === 'drop' && IB.pieceDefs[m.drop].flags.reversi) return stn[m.to] < 0;
-      return IB.reversiTrail !== 'stop' || !(stn[m.to] === side && !sqq[m.to]); // 止まれないマスの制限はなし（案B）。'stop' は試験の案A
+      return true; // ほかの駒は石のあるマスにも止まれる（止まれないマスの制限はなし）
     }); }
     // 引き分けの請求（チェス盤など：同じ局面3回・50手で、手番側が申し出られる。シットゥイン盤：成る手しかないとき）
     var cl = st.claimDraw, curKey = this.keys[this.keys.length - 1];
@@ -2876,15 +2821,10 @@ body{line-break:strict;hanging-punctuation:allow-end}
     else u = this.makeBoard(m);
     var mover = this.turn;
     // アゴンの挟み：挟まれた相手の駒を「次の手番で移す駒」に加える。移す手（relocate）ならその駒を外す
-    if ((m.kind === 'push' && !m.pushTo) || m.relocate) {
+    if (m.kind === 'push' || m.relocate) {
       u.trapPrev = [this.agonTrap[0].slice(), this.agonTrap[1].slice()];
       if (m.relocate) this.agonTrap[mover] = this.agonTrap[mover].filter(function (n) { return n !== m.from; });
       else this.agonTrap[1 - mover] = this.agonTrap[1 - mover].concat(m.caps);
-    }
-    // 試験用（IB.discsFlippable）：動いた駒（打った駒）で相手のリバーシの石を挟んだら、その石を裏返して自分の駒にする
-    if (IB.discsFlippable && this.reversiGame && m.kind !== 'pass' && m.to >= 0 && this.sq[m.to] && this.sq[m.to].owner === mover) {
-      var df = this.discFlips(m.to, mover, -1);
-      if (df.length) { for (var di = 0; di < df.length; di++) { var dp = this.sq[df[di]]; dp.owner = mover; dp.flips = (dp.flips || 0) + 1; } u.dflips = df; u.progress = true; }
     }
     // 石の道（仕様決定50）：リバーシの石でない駒が着いたマスに自分の色の石を敷き、石で挟んだ相手の駒・石を裏返す
     if (this.stn && m.to >= 0 && m.kind !== 'pass' && this.sq[m.to] && this.sq[m.to].owner === mover) {
@@ -2901,7 +2841,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     }
     // 囲碁盤：動いた（置いた）あと、呼吸点のなくなった相手の連を取り除く（アゲハマとして取った側が持つ）
     if (this.stage.go && m.kind !== 'pass') {
-      var gc = (m.flips || u.dflips || m.pushTo !== undefined || m.kind === 'castle') ? this.deadGroups(1 - mover) : this.deadGroupsNear(1 - mover, m.to);
+      var gc = (m.flips || m.kind === 'castle') ? this.deadGroups(1 - mover) : this.deadGroupsNear(1 - mover, m.to);
       if (gc.length) { u.goCaps = []; for (var gi = 0; gi < gc.length; gi++) { var gp = this.sq[gc[gi]]; u.goCaps.push([gc[gi], gp]); this.sq[gc[gi]] = null; this.resolveCapture(gp, mover); } u.progress = true; }
     }
     u.passRun = this.passRun || 0; this.passRun = m.kind === 'pass' ? u.passRun + 1 : 0;
@@ -2911,9 +2851,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     // パスでビッチャンを受けたら引き分けで終わる（チャンギ盤）
     this.bikEnd = m.kind === 'pass' && !!this.stage.bikjang && this.royalsFace();
     if (m.kind !== 'double') { this.ep = -1; this.epVictim = -1; }
-    u.passes = this.passes || 0;
-    if (IB.passNotCounted && m.kind === 'pass') this.passes = u.passes + 1; // 試験用：パスは手数に数えない
-    else this.noProgress = u.progress ? 0 : this.noProgress + 1;
+    this.noProgress = u.progress ? 0 : this.noProgress + 1;
     if (this.stage.counting === 'makruk' && m.countOp) {
       if (m.countOp === 'start' && this.canStartBoardCount()) this.count = { kind: 'board', side: mover, n: 0, limit: 64 };
       else if (m.countOp === 'stop' && this.count && this.count.kind === 'board' && this.count.side === mover) this.count = null;
@@ -2932,13 +2870,8 @@ body{line-break:strict;hanging-punctuation:allow-end}
       ep: this.ep, epVictim: this.epVictim, noProgress: this.noProgress, rookMoved: false, progress: false
     };
     var captureOnly = this.stage.noProgressCaptureOnly;
-    if (m.kind === 'push' && !m.pushTo) {
+    if (m.kind === 'push') {
       u.progress = true; // アゴンの挟み：挟まれた駒はその場に残る（持ち主が次の手番で移す）
-    } else if (m.pushTo) {
-      // 追い出し（アゴン）：挟んだ駒を外周へ移すだけで、取り除かない
-      u.pushed = [];
-      for (var pi = 0; pi < m.caps.length; pi++) { var pp = sq[m.caps[pi]]; u.pushed.push(pp); sq[m.caps[pi]] = null; }
-      u.progress = true; // 追い出し先へ置くのは、動いた駒が元のマスを空けたあと（下）
     } else if (m.caps) {
       u.capList = [];
       for (var ci = 0; ci < m.caps.length; ci++) {
@@ -2955,7 +2888,6 @@ body{line-break:strict;hanging-punctuation:allow-end}
     }
     sq[m.from] = null;
     sq[m.to] = p;
-    if (u.pushed) for (var pk = 0; pk < m.caps.length; pk++) sq[m.pushTo[pk]] = u.pushed[pk];
     p.moved = true;
     if (p.def.flags.pawnFamily && !captureOnly) u.progress = true;
     // ロシア式の「キングだけを動かした15手」：成った駒だけをキングとみなし、成っていない駒が動けば数え直す（チェッカー盤・ポッダフキ盤。仕様決定49）
@@ -2985,7 +2917,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     var side = this.turn, def = IB.pieceDefs[m.drop], hand = this.hands[m.lend ? 1 - side : side];
     var hi = hand.lastIndexOf(def);
     hand.splice(hi, 1);
-    var p = this.newPiece(def.id, m.opp ? 1 - side : side); // m.opp：試験用（相手の色の石を置く）
+    var p = this.newPiece(def.id, side);
     p.moved = !this.dropUnmoved(def, m.to, side);
     this.sq[m.to] = p;
     var u = { m: m, p: p, hi: hi, ep: this.ep, epVictim: this.epVictim, noProgress: this.noProgress, progress: !this.stage.noProgressCaptureOnly, placed: false };
@@ -3011,12 +2943,11 @@ body{line-break:strict;hanging-punctuation:allow-end}
     if (u.trapPrev) this.agonTrap = u.trapPrev;
     if (u.goCaps) for (var gj = u.goCaps.length - 1; gj >= 0; gj--) { sq[u.goCaps[gj][0]] = u.goCaps[gj][1]; this.unresolveCapture(u.goCaps[gj][1], 1 - this.turn); }
     this.passRun = u.passRun;
-    if (u.dflips) for (var dj = 0; dj < u.dflips.length; dj++) { var dq = sq[u.dflips[dj]]; dq.owner = this.turn; dq.flips--; } // 挟まれて裏返った石を戻す
     if (u.tpc) { for (var tj = 0; tj < u.tpc.length; tj++) { u.tpc[tj].owner = this.turn; u.tpc[tj].flips--; } for (var tk = u.tch.length - 1; tk >= 0; tk--) this.stn[u.tch[tk][0]] = u.tch[tk][1]; }
     this.turn ^= 1;
     this.ply--;
     this.count = u.count; this.bikEnd = u.bikEnd;
-    this.ep = u.ep; this.epVictim = u.epVictim; this.noProgress = u.noProgress; this.lastTo = u.lastTo; this.lastPass = u.lastPass; this.passes = u.passes;
+    this.ep = u.ep; this.epVictim = u.epVictim; this.noProgress = u.noProgress; this.lastTo = u.lastTo; this.lastPass = u.lastPass;
     if (m.kind === 'pass') return;
     if (m.kind === 'drop' && m.exile) { sq[m.to] = null; this.exile[this.turn].unshift(p); return; }
     if (m.kind === 'drop') {
@@ -3040,10 +2971,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     p.def = u.def; p.base = u.base; p.moved = u.moved;
     sq[m.to] = null;
     sq[m.from] = p;
-    if (u.pushed) {
-      for (var pj = 0; pj < m.caps.length; pj++) if (m.pushTo[pj] !== m.from) sq[m.pushTo[pj]] = null; // 元のマスへ追い出した駒は、戻した駒で上書き済み
-      for (var pi = 0; pi < m.caps.length; pi++) sq[m.caps[pi]] = u.pushed[pi];
-    } else if (u.capList) {
+    if (u.capList) {
       for (var ci = u.capList.length - 1; ci >= 0; ci--) {
         sq[m.caps[ci]] = u.capList[ci];
         this.unresolveCapture(u.capList[ci], p.owner);
@@ -3212,12 +3140,11 @@ body{line-break:strict;hanging-punctuation:allow-end}
       if (st.repetitionLoser === 'first') return { over: true, winner: 1, reason: 'repetitionFirst' };
       if (st.repetitionLoser === 'defender') return { over: true, winner: 0, reason: 'repetitionDefender' };
       if (st.stallMajority) return this.majorityResult('repetition');
-      if (st.centerFormation && IB.agonTiebreak) return this.centerProgressResult('repetition');
       return { over: true, winner: null, reason: 'repetition' };
     }
     if (this.count && this.count.n > this.count.limit) return { over: true, winner: null, reason: 'counting' };
-    if (this.noProgress >= st.noProgressLimit) return st.stallMajority ? this.majorityResult('noProgress') : st.centerFormation && IB.agonTiebreak ? this.centerProgressResult('noProgress') : { over: true, winner: null, reason: 'noProgress' };
-    if (this.ply - (this.passes || 0) >= (this.maxPlies || st.maxPlies)) return st.centerFormation && IB.agonTiebreak ? this.centerProgressResult('maxPlies') : { over: true, winner: null, reason: 'maxPlies' };
+    if (this.noProgress >= st.noProgressLimit) return st.stallMajority ? this.majorityResult('noProgress') : { over: true, winner: null, reason: 'noProgress' };
+    if (this.ply >= st.maxPlies) return { over: true, winner: null, reason: 'maxPlies' };
     if (this.onlyRoyals()) return { over: true, winner: null, reason: 'bareRoyals' };
     return { over: false, legal: legal };
   };
@@ -3247,19 +3174,6 @@ body{line-break:strict;hanging-punctuation:allow-end}
   };
 
   // 膠着したら盤上の駒の多い側の勝ち（セーガ盤：原作の「壁を作られたら駒の多い方の勝ち」）。同数は引き分け
-  // 試験（IB.agonTiebreak）：アゴン盤で膠着したら、勝ち方に近い側の勝ち（王が中央に近い側、同じなら中央の周りの自分の駒が多い側）
-  Position.prototype.centerProgressResult = function (why) {
-    var b = this.board, c = b.center, sq = this.sq, v = [0, 0];
-    for (var s = 0; s < 2; s++) {
-      var k = this.royalNodes(s)[0], army = this.armyIds && IB.armies[this.armyIds[s]];
-      if (k === undefined || k < 0) { if (!(army && army.royalless)) { v[s] = -99; continue; } k = -1; for (var i = 0; i < sq.length; i++) if (sq[i] && sq[i].owner === s && (k < 0 || b.ring(i) < b.ring(k))) k = i; }
-      if (k < 0) { v[s] = -99; continue; }
-      var around = 0; for (var d = 0; d < b.D4.length; d++) { var n = b.at(b.X[c] + b.D4[d][0], b.Y[c] + b.D4[d][1]); if (n >= 0 && sq[n] && sq[n].owner === s) around++; }
-      v[s] = (b.hex - b.ring(k)) * 10 + around;
-    }
-    if (v[0] === v[1]) return { over: true, winner: null, reason: why };
-    return { over: true, winner: v[0] > v[1] ? 0 : 1, reason: 'centerProgress' };
-  };
   Position.prototype.majorityResult = function (why) {
     var n = [0, 0];
     for (var i = 0; i < this.sq.length; i++) if (this.sq[i]) n[this.sq[i].owner]++;
@@ -3289,7 +3203,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     for (var i = 0; i < sq.length; i++) {
       var q = sq[i];
       if (!q || q.def.royal === 0) continue;
-      if ((this.stage.attackerKingPlain || IB.taflAttackerKingPlain) && q.owner === 0) continue; // 攻めの王は普通の駒（原作の攻めに王はいない。仕様決定41）
+      if (this.stage.attackerKingPlain && q.owner === 0) continue; // 攻めの王は普通の駒（原作の攻めに王はいない。仕様決定41）
       var x = b.X[i], y = b.Y[i];
       var ex = x === 0 || x === b.files - 1, ey = y === 0 || y === b.ranks - 1;
       if (q.owner === 1 && (this.taflCornerOn() ? (ex && ey) : (ex || ey))) return { winner: 1, reason: 'escaped' };
@@ -3581,7 +3495,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     return { ok: true, template: 'hex', slots: slots, notes: ['盤が並べる：手前の半分に、価値の高い駒ほど奥・中央へ'] };
   };
   IB.planTafl = function (stageId, armyId, role) {
-    var key = stageId + '|' + armyId + '|tafl' + role + '|' + (IB.taflDefenderRatio || '');
+    var key = stageId + '|' + armyId + '|tafl' + role;
     if (planCache[key]) return planCache[key];
     var stage = IB.stages[stageId], army = IB.armies[armyId], b = IB.buildBoard(stage.board), probe = new Position(stage, b);
     if (army.setup.inHand) return (planCache[key] = { ok: true, template: 'tafl', slots: [], notes: ['全駒を手元から置く（' + army.setup.inHand.count + '枚）'] });
@@ -3591,8 +3505,6 @@ body{line-break:strict;hanging-punctuation:allow-end}
     var defs = [];
     rows.forEach(function (row) { row.forEach(function (id) { if (id) defs.push(IB.pieceDefs[army.prefix + id]); }); });
     defs.sort(function (a, c) { return (c.royal - a.royal) || ((a.flags.pawnFamily ? 1 : 0) - (c.flags.pawnFamily ? 1 : 0)) || (IB.estimateValue(c) - IB.estimateValue(a)); });
-    // 試験：守りの駒数を原作の比（守り9：攻め16）に減らす（IB.taflDefenderRatio）
-    if (role === 1 && IB.taflDefenderRatio && !rf) defs = defs.slice(0, Math.max(1, Math.round(defs.length * IB.taflDefenderRatio)));
     var used = {}, slots = [], notes = [];
     function okAt(d, n) {
       if (n < 0 || used[n]) return false;
@@ -3748,7 +3660,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     oppArmyId = oppArmyId || armyId;
     var report = { stageId: stageId, armyId: armyId, opponent: oppArmyId, status: 'compatible', adapters: [], warnings: [], diffs: IB.ruleDiffs(stageId, armyId), proofChecks: [] };
     // 闘獣棋軍が相手なら、闘獣棋盤以外でも格が付く（仕様決定52）
-    if (oppArmyId && IB.armies[oppArmyId] && !IB.stages[stageId].ranks && IB.jungleRankAll !== false && IB.armies[oppArmyId].pieces.some(function (d) { return d.jungleRank; }) && !IB.armies[armyId].pieces.some(function (d) { return d.jungleRank; })) {
+    if (oppArmyId && IB.armies[oppArmyId] && !IB.stages[stageId].ranks && IB.armies[oppArmyId].pieces.some(function (d) { return d.jungleRank; }) && !IB.armies[armyId].pieces.some(function (d) { return d.jungleRank; })) {
       var an2 = IB.jungleAnimal, rl = IB.armies[armyId].pieces.map(function (d) { var r = IB.jungleRoleOf[d.id]; return r ? d.name + '＝' + an2[r] : null; }).filter(Boolean);
       report.diffs.push(rl.length ? '相手が闘獣棋軍なので格が付く：' + rl.join('・') + '。同じか格下しか取れない（鼠は象を取れ、象は鼠を取れない）' : '相手が闘獣棋軍だが、この軍の駒は格なし（取る・取られるの制限を受けない）');
     }
@@ -3894,7 +3806,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     var hasRank = function (id) { return IB.armies[id].pieces.some(function (d) { return d.jungleRank; }); };
     var hasFlag = function (id, f) { return IB.armies[id].pieces.some(function (d) { return d.flags[f]; }); };
     var anyMill = hasFlag(cfg.armies[0], 'mill') || hasFlag(cfg.armies[1], 'mill');
-    if (IB.jungleRankAll !== false && (hasRank(cfg.armies[0]) || hasRank(cfg.armies[1]))) pos.ranksAll = true;
+    if (hasRank(cfg.armies[0]) || hasRank(cfg.armies[1])) pos.ranksAll = true;
     if (anyMill) pos.millSide = [true, true]; // モリスの石は持ち駒として相手も打てるので両側
     if (hasFlag(cfg.armies[0], 'agon') || hasFlag(cfg.armies[1], 'agon')) pos.agonSide = [hasFlag(cfg.armies[0], 'agon'), hasFlag(cfg.armies[1], 'agon')];
     var fs = cfg.formations || [0, 0];
@@ -3920,11 +3832,10 @@ body{line-break:strict;hanging-punctuation:allow-end}
     }
     // 五目並べ盤：置ける枚数は両軍とも少ない側の枚数にそろえる（残りの駒は使わない。仕様決定30）
     if (stage.placement === 'hand' && stage.equalPlacing) { var pm = Math.min(pos.placing[0], pos.placing[1], stage.placeMax || Infinity); pos.placing = [pm, pm]; }
-    if (stage.placement === 'hand' && IB.placeCap) pos.maxPlies = IB.placeCap(pos.placing); // 試験用：手数の上限を駒の少ない側の枚数から決める
     var setupNotes = IB.fixRookFiles(pos, cfg.armies);
     placeCross(pos, cfg, setupNotes);
     // 石の道（仕様決定50）：リバーシ軍と他の軍の対局だけ（置く段階の盤＝五目並べ盤とバックギャモン盤は除く）。最初は石なし
-    if (IB.reversiTrail !== false && stage.placement !== 'hand' && pos.reversiSide && pos.reversiSide[0] !== pos.reversiSide[1] && !stage.backgammon) { pos.stn = new Int8Array(board.size); pos.stn.fill(-1); }
+    if (stage.placement !== 'hand' && pos.reversiSide && pos.reversiSide[0] !== pos.reversiSide[1] && !stage.backgammon) { pos.stn = new Int8Array(board.size); pos.stn.fill(-1); }
     if (stage.layout === 'tafl') setupNotes.push('攻め（先手）：' + IB.armies[cfg.armies[0]].name + '、守り（後手）：' + IB.armies[cfg.armies[1]].name);
     if (pos.agonSide) pos.agonGuards = [0, 1].map(function (sd) { // アゴンの勝ち方に要る護衛の数＝最初の枚数（決定54）
       var n = pos.sq.filter(function (q) { return q && q.owner === sd && q.def.flags.agon && q.def.royal === 0; }).length + pos.hands[sd].filter(function (d) { return d.flags.agon && d.royal === 0; }).length;
@@ -3935,7 +3846,6 @@ body{line-break:strict;hanging-punctuation:allow-end}
   }
   // 配置が開始直後の即死になる場合は、代替配置（後手・先手・両方の左右反転）を順に試す
   var variantCache = {};
-  IB.clearCaches = function () { planCache = {}; variantCache = {}; };
   IB.newGame = function (cfg) {
     if (!IB.stages[cfg.stageId]) throw new Error('未定義のステージ: ' + cfg.stageId);
     var key = cfg.stageId + '|' + cfg.armies.join(',') + '|' + (cfg.formations || [0, 0]).join(',');
@@ -4221,7 +4131,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
   var DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
   var INF = Infinity;
 
-  // ---------------- 中国象棋（シャンチー。中国象棋協会の規則を基本に、長捉などの細則は未実装） ----------------
+  // ---------------- 中国象棋（シャンチー。中国象棋協会の規則を基本に、長捉などの細則は扱わない。仕様決定86） ----------------
   // 駒の字は持ち主で変わる：先手（赤）帥仕相傌俥炮兵、後手（黒）將士象馬車砲卒
   IB.defineArmy({
     id: 'xiangqi', home: { capture: 'remove', stalemate: 'loss', royalsFacing: true }, name: '象棋軍', origin: '中国象棋（シャンチー）', prefix: 'xiangqi.',
@@ -4492,7 +4402,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
         note: '縦横にどこまでも動く（取りには行けない）。相手の駒を自分の駒と縦横に挟むと取る' }
     ]
   });
-  // ---------------- モリス（ナイン・メンズ・モリス）：軍としてだけ参戦（盤は今後の課題） ----------------
+  // ---------------- モリス（ナイン・メンズ・モリス）。盤はモリス盤（stages.js、仕様決定57） ----------------
   // 全9枚を手元から1枚ずつ置き、置き終えたら縦横に1マス動く。縦か横に3枚並べる（ミル）と相手の駒を1枚取る。ちょうど3枚のときだけ跳べる
   IB.defineArmy({
     id: 'morris', home: { capture: 'remove', stalemate: 'loss', royalsFacing: false, ownWin: '相手の駒を2枚にする' }, name: 'モリス軍', origin: 'ナイン・メンズ・モリス', prefix: 'morris.',
@@ -4507,8 +4417,8 @@ body{line-break:strict;hanging-punctuation:allow-end}
     ]
   });
 
-  // ---------------- アゴン（六角盤の遊戯）：軍としてだけ参戦（盤は今後の課題） ----------------
-  // 隣のマスへ1つ。中心から遠ざかれない。挟んだ相手の駒は取らずに盤の一番外の輪へ追い出す。中心のマスは女王だけ
+  // ---------------- アゴン（六角盤の遊戯）。盤はアゴン盤（stages.js、仕様決定56） ----------------
+  // 隣のマスへ1つ。中心から遠ざかれない。挟んだ相手の駒は取らずにその場に残し、持ち主が次の手番で外周へ移す（仕様決定36）。中心のマスは女王だけ
   var AG8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
   IB.defineArmy({
     id: 'agon', home: { capture: 'remove', stalemate: 'loss', royalsFacing: false, ownWin: '女王を中心に置き護衛で囲む' }, name: 'アゴン軍', origin: 'アゴン（六角盤）',  prefix: 'agon.',
@@ -4671,7 +4581,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     royalsFacing: true,          // 将帥対面の禁則（どの軍の王同士にも適用）
     stalemate: 'loss',           // 指せる手がなければ負け
     repetition: 3,
-    perpetualCheck: 'loss',      // 長将（連続王手）は負け。長捉は未実装で引き分け扱い
+    perpetualCheck: 'loss',      // 長将（連続王手）は負け。長捉は扱わない（仕様決定86）。繰り返しは引き分け
     noProgressCaptureOnly: true, // 60回合（120手）駒を取らなければ引き分け
     noProgressLimit: 120,
     maxPlies: 600,
@@ -4760,7 +4670,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
 
 (function (IB) {
   'use strict';
-  // チェッカー盤（イングリッシュ・ドラフツ）：相手の駒を取り尽くすか動けなくすれば勝ち。王手はなく、王も普通の駒
+  // チェッカー盤（ロシア式チェッカー、仕様決定40）：相手の駒を取り尽くすか動けなくすれば勝ち。王手はなく、王も普通の駒
   IB.defineStage({
     id: 'checkers', name: 'チェッカー盤', origin: 'チェッカー（ロシア式・シャシキ）',
     drawOffer: true, // ロシア式は白（明るい色）が先手
@@ -5105,7 +5015,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     return def.value;
   };
 
-  // 機動力：動ける先の数（盤や地形によって駒の働きが変わる分を拾う）。重いので検証用の選択肢
+  // 機動力：動ける先の数（盤や地形によって駒の働きが変わる分を拾う）。重いので対局では使わない（test/fairness.js の mob の計測で opts.mobility を渡したときだけ）
   function mobility(pos, side) {
     var out = [], n = 0;
     for (var i = 0; i < pos.sq.length; i++) {
@@ -5236,7 +5146,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
       var hand = pos.hands[h];
       for (var k = 0; k < hand.length; k++) score[h] += Math.round(IB.estimateValue(hand[k]) * (hand[k].flags.reversi ? 0.9 : 1.1)); // 石は置いて働くので、手元では少し低く
     }
-    if (pos.reversiGame && FLIP) reversiThreats(pos, score);
+    if (pos.reversiGame) reversiThreats(pos, score);
     if (pos.stage.go) goEval(pos, score);
     if (pos.stage.fiveInRow) fiveEval(pos, score);
     // リバーシ盤：終局時の駒の数で勝敗が決まるので、盤上の駒1つごとに加点。隅の駒は裏返されにくい
@@ -5286,7 +5196,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
       for (var t = 0; t < sq.length; t++) {
         if (sq[t] || (pos.stn && pos.stn[t] >= 0) || !pos.dropZoneOk(t, s2) || !pos.hasFuture(disc, t, s2)) continue;
         var fl = pos.reversiFlips(t, s2, disc); if (!fl.length) continue;
-        var v = 0; for (var i = 0; i < fl.length; i++) v += sq[fl[i]] ? IB.estimateValue(sq[fl[i]].def) : 40; // 駒のない石（試験の石の道）は軽く数える
+        var v = 0; for (var i = 0; i < fl.length; i++) v += sq[fl[i]] ? IB.estimateValue(sq[fl[i]].def) : 40; // 駒のない石（石の道、仕様決定50）は軽く数える
         if (v > best) best = v;
       }
       score[s2] += Math.round(2 * best * (s2 === pos.turn ? 0.5 : 0.2));
@@ -5392,7 +5302,6 @@ body{line-break:strict;hanging-punctuation:allow-end}
   }
 
   // リバーシの石で裏返る駒の価値の合計（相手が1枚減り、自分が1枚増えるので2倍で数える）
-  var FLIP = true; // 比較用：false で裏返す手を特別扱いしない（旧CPU）
   function flipGain(pos, m) {
     if (!m.flips) return 0;
     var v = 0; for (var i = 0; i < m.flips.length; i++) v += pos.sq[m.flips[i]] ? IB.estimateValue(pos.sq[m.flips[i]].def) : 40;
@@ -5406,9 +5315,8 @@ body{line-break:strict;hanging-punctuation:allow-end}
       else {
         if (m.cap >= 0) s += 1e6 + IB.estimateValue(sq[m.cap].def) * 10 - (m.from >= 0 ? IB.estimateValue(sq[m.from].def) / 10 : 0);
         if (m.promo) s += 9e5 + IB.estimateValue(IB.pieceDefs[m.promo]);
-        if (FLIP && m.flips) s += 1e6 + flipGain(this.pos, m) * 5; // 裏返す手は取る手と同じく先に読む
+        if (m.flips) s += 1e6 + flipGain(this.pos, m) * 5; // 裏返す手は取る手と同じく先に読む
         else if (goTakes(this.pos, m)) s += 1e6 + 300;
-        else if (IB.discsFlippable && this.pos.reversiGame && m.to >= 0 && !m.flips && this.pos.discFlips(m.to, this.pos.turn, m.from).length) s += 1e6 + 200;
         if (s === 0 && (moveCode(m) === k[0] || moveCode(m) === k[1])) s = 5e5;
         if (s === 0) s = Math.min(this.hist[histIdx(m)], 4e5);
       }
@@ -5431,7 +5339,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     if (stand >= beta) return stand;
     if (stand > alpha) alpha = stand;
     if (qd >= 6) return stand;
-    var ps = pos.pseudoMoves(side).filter(function (m) { return m.cap >= 0 || m.promo || (FLIP && m.flips) || (IB.discsFlippable && pos.reversiGame && m.to >= 0 && !m.flips && pos.discFlips(m.to, side, m.from).length) || goTakes(pos, m); }); // 裏返す手も読み足す（読みの終わり際の見落としを防ぐ）
+    var ps = pos.pseudoMoves(side).filter(function (m) { return m.cap >= 0 || m.promo || m.flips || goTakes(pos, m); }); // 裏返す手も読み足す（読みの終わり際の見落としを防ぐ）
     this.order(ps, -1, ply);
     for (var i = 0; i < ps.length; i++) {
       var qm = ps[i];
@@ -5439,7 +5347,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
         var vv = IB.estimateValue(pos.sq[qm.cap].def), av = qm.from >= 0 ? IB.estimateValue(pos.sq[qm.from].def) : 0;
         // 取っても届かない取り（差分枝刈り）と、守られた駒を高い駒で取る損な取りは読まない
         if (stand + vv + 200 <= alpha) continue;
-        if (!qm.mill && !qm.pushTo && av > vv + 50 && pos.isAttacked(qm.to, 1 - side)) continue;
+        if (!qm.mill && av > vv + 50 && pos.isAttacked(qm.to, 1 - side)) continue;
       }
       if (qm.flips && qm.cap < 0 && stand + flipGain(pos, qm) + 200 <= alpha) continue;
       var u = pos.make(qm, true);
@@ -5513,7 +5421,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
     var fut = prune ? this.evalFn(pos) + (depth === 1 ? 150 : 400) : Infinity;
     for (var i = 0; i < moves.length; i++) {
       var m = moves[i];
-      var quiet = m.cap < 0 && !m.promo && !(FLIP && m.flips) && !goTakes(pos, m) && !(IB.discsFlippable && pos.reversiGame && m.to >= 0 && pos.discFlips(m.to, pos.turn, m.from).length); // 打つ手も静かな手として浅読みの対象（持ち駒の盤で読みが深くなる）
+      var quiet = m.cap < 0 && !m.promo && !m.flips && !goTakes(pos, m); // 打つ手も静かな手として浅読みの対象（持ち駒の盤で読みが深くなる）
       var cand = prune && i > 0 && quiet && !(m.from >= 0 && pos.sq[m.from].def.royal) && (fut <= alpha || i >= 6 + 4 * depth);
       var u = pos.make(m, true);
       if (cand && !pos.inCheck(pos.turn)) { pos.unmake(u, true); continue; }
@@ -5630,7 +5538,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
       { id: 'normal', name: '普通', nodes: 6000, maxDepth: 4, slack: 20 },
       { id: 'hard', name: '強い', nodes: 22000 }
     ],
-    think: function (pos, opts) { FLIP = !(opts && opts.oldFlip); try { return new Searcher(pos, opts).run(); } finally { FLIP = true; } }
+    think: function (pos, opts) { return new Searcher(pos, opts).run(); }
   };
 
   // ------------------------------------------------------------
@@ -5761,9 +5669,9 @@ body{line-break:strict;hanging-punctuation:allow-end}
   // 叩かれてバーへ行くと、裏返す型の成り駒は元の駒に戻る（画面の駒の説明にも出す）
   // 成りの選択肢（仕様決定45）：成る点に着いたとき、必ず成る駒は成り先から、任意の駒は「成らない（null）」も含めて選べる
   function promoOptions(def, t) {
-    if (IB.bgNoPromo || t === 'off' || !def.promotion || !def.promotion.to || !def.promotion.to.length) return [null];
+    if (t === 'off' || !def.promotion || !def.promotion.to || !def.promotion.to.length) return [null];
     // 成る点：駒の成る段「相手側から何段」を「ゴールから何点」に写す（チェスのポーンは1の点、将棋の駒は1〜3の点）
-    var lim = IB.bgPromoHome ? 6 : ((def.promotion.zone && def.promotion.zone.depth) || 1);
+    var lim = (def.promotion.zone && def.promotion.zone.depth) || 1;
     if (t > lim) return [null];
     var to = def.promotion.to.filter(function (id) { return IB.pieceDefs[id]; });
     return def.promotion.mandatory ? to : [null].concat(to);
@@ -5919,7 +5827,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
   IB.checkCompatibility = function (stageId, armyId, opp) {
     var st = IB.stages[stageId];
     if (!st || !st.backgammon) return compat0(stageId, armyId, opp);
-    var army = IB.armies[armyId], checks = [], stuck = army.pieces.filter(function (d) { return d.moves.length && !Object.values(capsOf(d)).some(Boolean); });
+    var army = IB.armies[armyId], checks = [];
     var cat = (st.category || 'standard') === (army.category || 'standard') && (st.category || 'standard') === (IB.armies[opp].category || 'standard');
     checks.push({ name: '同じ部（標準・小型）の盤と軍', ok: cat, why: cat ? '' : '部が違う' });
     var movable = army.pieces.some(function (d) { return d.moves.length; });
@@ -6060,7 +5968,7 @@ body{line-break:strict;hanging-punctuation:allow-end}
   function extras(pos, m, nm) {
     var s = '';
     if (m.kind === 'custodian') s += '（' + m.caps.map(nm).join('・') + 'を挟み取り）';
-    if (m.kind === 'push') s += m.pushTo ? '（' + m.caps.map(function (c, k) { return nm(c) + '→' + nm(m.pushTo[k]); }).join('・') + 'へ追い出し）' : '（' + m.caps.map(nm).join('・') + 'を挟む：相手は次の手番で外へ移す）';
+    if (m.kind === 'push') s += '（' + m.caps.map(nm).join('・') + 'を挟む：相手は次の手番で外へ移す）';
     if (m.relocate) s += '（挟まれた駒を移す）';
     if (m.exile) s += '（取られた護衛を戻す）';
     if (m.mill) s += '（ミル：' + nm(m.cap) + 'の' + pos.sq[m.cap].def.name + 'を取る）';
@@ -6417,8 +6325,8 @@ body{line-break:strict;hanging-punctuation:allow-end}
 </script>
 <script>
 IB.LOGO = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 -60 4160 1060\" role=\"img\" aria-label=\"万盤遊戯\"><defs>\n<linearGradient id=\"ink\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"960\"><stop offset=\"0\" stop-color=\"#fbf4e4\"/><stop offset=\".55\" stop-color=\"#efe0bf\"/><stop offset=\"1\" stop-color=\"#c9a866\"/></linearGradient>\n<clipPath id=\"banTop\"><path d=\"M990 -120 L2140 -120 L2140 668 L1924 668 L1808 592 L1782 576 L1724 644 L1302 640 L1302 575 L1180 575 L1180 685 L990 685 Z M990 916 L2140 916 L2140 1000 L990 1000 Z\"/></clipPath>\n<clipPath id=\"giClip\"><path d=\"M3060 -100H4220V1100H3060Z M3358 -25H3735V225H3358Z\" clip-rule=\"evenodd\"/></clipPath>\n<mask id=\"logoMask\" maskUnits=\"userSpaceOnUse\" x=\"-40\" y=\"-80\" width=\"4200\" height=\"1100\"><path transform=\"translate(0,880) scale(1,-1)\" d=\"M34 738 42 710H327C325 436 325 165 26 -80L35 -93C346 52 440 249 473 468H676C661 254 636 115 601 87C590 79 580 76 562 76C535 76 453 80 397 85L396 74C450 63 493 44 515 21C534 1 540 -33 540 -76C619 -76 664 -62 705 -29C770 22 802 168 821 442C843 446 857 453 865 462L742 569L666 496H476C485 566 488 637 490 710H942C957 710 969 715 972 726C918 771 830 837 830 837L752 738Z\" fill=\"#fff\"/><g clip-path=\"url(#banTop)\"><path transform=\"translate(1040,880) scale(1,-1)\" d=\"M233 698 223 693C237 673 249 639 247 609C317 548 413 676 233 698Z M337 -33H287V199H337Z M463 -33V199H517V-33Z M644 -33V199H697V-33Z M518 528 527 500H573C592 451 615 411 644 378C586 332 514 297 430 272L435 258C534 270 622 293 697 328C711 317 727 307 743 298L688 227H296L153 281V-33H23L31 -61H955C969 -61 979 -56 982 -45C951 -3 889 64 889 64L838 -26V186C865 191 876 197 883 207L767 285C806 266 850 251 898 238C910 301 940 345 989 362V373C925 376 861 381 804 394C836 420 863 449 885 483C907 485 917 488 923 498L836 572H837C922 572 962 592 962 634C962 654 958 667 933 679L930 763H920C904 721 891 692 884 681C879 674 874 673 868 673C864 673 858 673 852 673H834C824 673 822 674 822 684V746C837 749 847 754 852 760L754 841L699 782H673L540 829V718C540 660 538 590 485 534L491 524C635 571 655 661 655 719V754H709V662C709 595 716 572 793 572H798L750 528Z M216 708H354V582L216 574Z M232 855C232 822 230 775 226 738L108 781V569L25 567L53 442C65 444 77 452 83 465L106 470C101 384 85 298 30 228L39 218C173 291 206 399 214 496L354 533V399C354 388 351 382 338 382L321 383V477C333 479 337 485 338 492L237 502V321H254C280 321 316 335 320 342L322 338C333 322 335 296 337 261C457 271 473 312 473 389V566L511 577L510 592L473 589V694C489 698 499 704 504 711L395 792L345 736H265C298 758 333 785 356 806C378 807 389 817 392 829Z M748 500C734 474 717 450 697 427C657 445 623 469 597 500Z\" fill=\"#fff\"/></g><rect x=\"1191\" y=\"652\" width=\"728\" height=\"252\" rx=\"14\" fill=\"#fff\"/><g stroke=\"#000\" stroke-width=\"8\"><line x1=\"1261\" y1=\"704\" x2=\"1261\" y2=\"852\"/><line x1=\"1408\" y1=\"704\" x2=\"1408\" y2=\"852\"/><line x1=\"1555\" y1=\"704\" x2=\"1555\" y2=\"852\"/><line x1=\"1702\" y1=\"704\" x2=\"1702\" y2=\"852\"/><line x1=\"1849\" y1=\"704\" x2=\"1849\" y2=\"852\"/><line x1=\"1261\" y1=\"704\" x2=\"1849\" y2=\"704\"/><line x1=\"1261\" y1=\"778\" x2=\"1849\" y2=\"778\"/><line x1=\"1261\" y1=\"852\" x2=\"1849\" y2=\"852\"/></g><circle cx=\"1408\" cy=\"778\" r=\"42\" fill=\"#000\"/><circle cx=\"1408\" cy=\"778\" r=\"33\" fill=\"#fff\"/><circle cx=\"1555\" cy=\"778\" r=\"42\" fill=\"#000\"/><circle cx=\"1555\" cy=\"778\" r=\"33\" fill=\"#fff\"/><circle cx=\"1555\" cy=\"778\" r=\"21\" fill=\"#000\"/><circle cx=\"1555\" cy=\"704\" r=\"42\" fill=\"#000\"/><circle cx=\"1555\" cy=\"704\" r=\"33\" fill=\"#fff\"/><circle cx=\"1702\" cy=\"852\" r=\"42\" fill=\"#000\"/><circle cx=\"1702\" cy=\"852\" r=\"33\" fill=\"#fff\"/><circle cx=\"1702\" cy=\"852\" r=\"21\" fill=\"#000\"/><path transform=\"translate(2080,880) scale(1,-1)\" d=\"M633 856C629 803 622 748 611 697C582 726 550 755 550 755L504 686H496V815C520 819 527 828 528 841L361 854V686H268L276 658H332C342 471 345 276 272 115L258 128V367C287 371 302 380 310 390L176 498L112 413H24L30 385H128V91C89 76 51 62 23 53L93 -95C103 -91 110 -84 110 -70C149 -26 208 52 247 113C315 -42 394 -73 593 -73C692 -73 815 -73 900 -73C906 -11 937 30 990 43V55C861 51 706 50 592 50C426 50 352 57 289 102C397 208 436 351 450 505H491C488 306 482 221 464 199C460 193 456 192 450 192C437 192 413 193 393 195L392 182C418 174 434 158 443 143C451 128 454 99 454 75C493 76 524 82 550 103C587 134 599 204 606 354H696V214C696 205 693 201 682 201C667 201 602 206 602 206V193C639 186 653 172 663 156C674 138 677 111 678 74C806 84 823 127 823 211V354H958C972 354 982 359 985 370C950 407 888 463 888 463L833 382H823V444C844 447 854 455 856 470L792 475C838 496 886 525 921 550C941 551 952 554 960 562L849 657L788 594H634L643 566H791C782 538 770 504 758 478L696 483V382H607L610 486C629 489 642 496 649 504L585 558C632 588 674 629 709 679H937C952 679 963 684 965 695C922 735 848 794 848 794L782 707H728C743 732 757 760 770 789C793 790 805 799 809 812Z M601 658C593 625 583 595 572 569L543 593L481 533H453C456 574 457 616 458 658Z\" fill=\"#fff\"/><g transform=\"translate(2293,204) rotate(-14)\"><path d=\"M0 -120 L76 -84 L98 112 L-98 112 L-76 -84 Z\" fill=\"#fff\"/><path d=\"M0 -120 L76 -84 L98 112 L-98 112 L-76 -84 Z\" transform=\"scale(.7) translate(0,12)\" fill=\"none\" stroke=\"#000\" stroke-width=\"13\" stroke-linejoin=\"round\"/></g><g clip-path=\"url(#giClip)\"><path transform=\"translate(3120,880) scale(1,-1)\" d=\"M823 502C812 449 797 393 777 335C763 394 754 457 749 522L960 551C973 552 984 560 985 571C951 593 902 620 875 635C957 632 1001 782 777 805L769 799C800 764 825 707 825 655C833 649 841 644 848 641L797 556L747 549C742 634 743 722 745 809C771 813 780 825 781 838L609 855C609 781 610 708 613 637L528 718L471 659H386V721H568C583 721 593 726 596 737C554 775 484 830 484 830L422 749H386V815C414 819 421 829 422 843L251 856V659H204L65 708V458C65 292 68 86 19 -77L29 -85C129 17 165 154 178 281C188 234 193 174 184 122C212 88 247 95 265 123V59L126 50L183 -83C194 -81 205 -73 211 -60C403 -2 532 42 619 76L618 90L468 76V111L474 108C514 145 553 199 583 250C604 250 617 258 621 270L494 313C488 260 478 201 468 154V335C487 338 494 346 495 356L380 367V68L352 66V338C368 341 373 348 374 357L265 367V216C252 244 227 275 186 304L180 302C185 358 185 412 185 458V515L192 498L251 504V473C251 411 263 391 343 391H408C521 391 559 405 559 446C559 464 552 474 526 485L522 528H512C501 507 489 490 482 484C477 480 469 479 461 479C453 479 437 479 421 479H375C357 479 355 482 355 492V515L464 527C472 528 479 530 482 535C519 553 565 584 592 609C601 609 608 610 614 612L619 532L542 521L553 495L621 504C633 379 654 261 695 156C649 74 591 -3 520 -64L529 -74C608 -33 675 19 731 77C748 44 768 12 790 -19C824 -67 911 -125 972 -82C995 -67 988 -23 956 51L982 231L972 234C953 190 925 137 909 110C899 93 892 93 881 109C859 135 841 163 825 195C878 273 916 355 944 431C970 430 979 438 983 449Z M251 622V532L185 525V631H481C479 607 477 579 473 556C441 578 401 603 401 603L363 544L355 543V587C373 590 382 598 384 611Z\" fill=\"#fff\"/></g><g transform=\"translate(3465,212) scale(-1.9764000000000002,1.62)\"><path d=\"M-38.0 0.0C-26.7 2.0 25.7 2.0 38.0 0.0C50.3 -2.0 37.7 -9.3 36.0 -12.0C34.3 -14.7 29.0 -13.0 28.0 -16.0C27.0 -19.0 30.3 -24.0 30.0 -30.0C29.7 -36.0 26.0 -44.3 26.0 -52.0C26.0 -59.7 30.3 -67.7 30.0 -76.0C29.7 -84.3 27.3 -95.0 24.0 -102.0C20.7 -109.0 14.7 -114.3 10.0 -118.0C5.3 -121.7 -0.7 -121.3 -4.0 -124.0C-7.3 -126.7 -7.7 -134.7 -10.0 -134.0C-12.3 -133.3 -14.0 -125.0 -18.0 -120.0C-22.0 -115.0 -28.7 -110.0 -34.0 -104.0C-39.3 -98.0 -46.7 -89.7 -50.0 -84.0C-53.3 -78.3 -54.7 -73.7 -54.0 -70.0C-53.3 -66.3 -50.0 -62.3 -46.0 -62.0C-42.0 -61.7 -34.7 -66.3 -30.0 -68.0C-25.3 -69.7 -19.3 -74.0 -18.0 -72.0C-16.7 -70.0 -19.7 -61.3 -22.0 -56.0C-24.3 -50.7 -30.0 -46.7 -32.0 -40.0C-34.0 -33.3 -34.3 -20.7 -34.0 -16.0C-33.7 -11.3 -29.3 -14.7 -30.0 -12.0C-30.7 -9.3 -49.3 -2.0 -38.0 0.0Z\" fill=\"#000\" stroke=\"#000\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M-38.0 0.0C-26.7 2.0 25.7 2.0 38.0 0.0C50.3 -2.0 37.7 -9.3 36.0 -12.0C34.3 -14.7 29.0 -13.0 28.0 -16.0C27.0 -19.0 30.3 -24.0 30.0 -30.0C29.7 -36.0 26.0 -44.3 26.0 -52.0C26.0 -59.7 30.3 -67.7 30.0 -76.0C29.7 -84.3 27.3 -95.0 24.0 -102.0C20.7 -109.0 14.7 -114.3 10.0 -118.0C5.3 -121.7 -0.7 -121.3 -4.0 -124.0C-7.3 -126.7 -7.7 -134.7 -10.0 -134.0C-12.3 -133.3 -14.0 -125.0 -18.0 -120.0C-22.0 -115.0 -28.7 -110.0 -34.0 -104.0C-39.3 -98.0 -46.7 -89.7 -50.0 -84.0C-53.3 -78.3 -54.7 -73.7 -54.0 -70.0C-53.3 -66.3 -50.0 -62.3 -46.0 -62.0C-42.0 -61.7 -34.7 -66.3 -30.0 -68.0C-25.3 -69.7 -19.3 -74.0 -18.0 -72.0C-16.7 -70.0 -19.7 -61.3 -22.0 -56.0C-24.3 -50.7 -30.0 -46.7 -32.0 -40.0C-34.0 -33.3 -34.3 -20.7 -34.0 -16.0C-33.7 -11.3 -29.3 -14.7 -30.0 -12.0C-30.7 -9.3 -49.3 -2.0 -38.0 0.0Z\" fill=\"#fff\"/><circle cx=\"-14\" cy=\"-98\" r=\"5\" fill=\"#000\"/><path d=\"M6 -116 q20 20 18 60\" fill=\"none\" stroke=\"#000\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-36 -10 H34\" stroke=\"#000\" stroke-width=\"6\"/></g></mask></defs><rect x=\"-40\" y=\"-80\" width=\"4200\" height=\"1100\" fill=\"url(#ink)\" mask=\"url(#logoMask)\"/></svg>";
-IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけげこごさざしじすずせぜそぞただちっつてでとどなにぬねのはばぱひびふぶへべほぼまみむめもゃやゆょよらりるれろわをんァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゾタダチッテデトドナニネハバパヒビピフブプベペホボポマミムメモャヤュョヨラリルレロンヴ・ー一丁七万三上下不世両並中丸主乗九乱了予事二互五交人今仕他付代以仮仲件伏会伝伸位低体何余作使例依価侵係保信俥修個倍候値側偶傌備働優元先光入全八公六共兵具典兼内円再写冠冷処出刃分切列初判別利制刻則削剋前剛剣割力加効勉動勝勢包化北匹区十千半卒卓協南占印危厚原厳参友双反収取受口古句叩可台史右号司各合同名向含吸吹告周味呼品員問噛四回囲図固国土圧在圭地型埋城域基堂報場塔塗境増墨士変外多夜大天太夫央失奇奥女好妙始姿子字存守安完定実客宣室宮宰家寄寝寧寸対封専将將小少尽尾局屈届屋展属層山岸崩巣工左差巻市布希帥席帯帰帳常幅幕平年広底度座式引弧弱張強弾当形彫影役征待後得徴心必忘応念思急性恵悔悪情惑想意愚感態慌憶成我戦戯戴戻所扇手打扱技投抗折抜択押抽拠拡括拮持指挑挙挟振捕捨掃掛探接控推掲描提換握揺損撃操支攻放敗教散数整敵敷文料斜断新方旋旗既日早昇明星映時普景智暗曲更書替最月有服望朝期木未末本札朱杏材束条来東松板析枚果枠柄染柔柘柱柳栞根格桁桂桃案棋植検楊楔楕楚楷楽榧構様樋標模権横樹機檀欄次欧欲止正歩歴死殊残段殺殿毎比毛気水求池決沈沢河沿法波注泳洋活派流浮消淡深添済減渡測湾満準滅滑漆演漢潰濃灰炮点無焦然燃片版牙物特犬状狙狼猫獅獣率玉王珠現球理璧環生用由申画界略番異畳痛発登白的盃盟監盤目直相省真眼着瞬矢知短石砂研砲破碁確示祭禁私秒移程種稼積穴究空突窮立章端競笥第筆等筋答策算管節範粉粘精系紀約紋紗紙素索紫細終組経結絞統絵絶継続網総緑線練縁縛縞縦縫縮績繰罠罫置羅美義翻考者聞肢背胡胴能脈脚脱腕膠臣自至致興舞般良色艶苦茶草菱落葉薄藍虎行術衛衡衣表装裏裕補裸複西要見規視覚覧観角解触言計討記設訳証評詞試詰話詳誇誉認語誤説読誰調請論謎譜警譲護象豹貝負貴貼資質赤走起越足距跡路跳躍身車軍転軽載輪辺込近返迫述迷追退送逃逆途通速連進遅遊過道達違遠選避還那部郭郷配酬重金銀鋭鋼録鍔鍮鍵鑑長閉開間関闘防限院陣除陥陰隅階際隠隣雅集離難青静面革韓音頂項順頑領頭題顔願類飛食飾首香馬駒骨高鳴麦麻黄黒黙鼠鼻齢龍！（）＋－／：＝？｜～";
-(window.IB || (window.IB = {})).BUILD = '2a1916135a';
+IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけげこごさざしじすずせぜそぞただちっつてでとどなにぬねのはばぱひびふぶへべほぼまみむめもゃやゆょよらりるれろわをんァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゾタダチッテデトドナニネハバパヒビピフブプベペホボポマミムメモャヤュョヨラリルレロンヴ・ー一丁七万三上下不世両並中丸主乗九乱了予事二互五交人今仕他付代以仮仲件任伏会伝伸位低体何余作使例供依価侵係保信俥修個倍候値側偶傌備働優元先光入全八公六共兵具典兼内円再写冠冷処出刃分切列初判別利制刻則削剋前剛剣割力加効勉動勝勢包化北匹区十千半卒卓協南占印危厚原厳参友双反収取受口古句叩可台史右号司各合同名向含吸吹告周味呼品員問噛四回囲図固国土圧在圭地型埋城域基堂報場塔塗境増墨士変外多夜大天太夫央失奇奥女好妙始姿子字存守安完定実客宣室宮宰家寄寝寧寸対封専将將小少尽尾局屈届屋展属層山岸崩巣工左差巻市布希帥席帯帰帳常幅幕平年広底度座式引弧弱張強弾当形彫影役征待後得心必忘応念思急性恵悔悪情惑想意愚感態慌憶成我戦戯戴戻所扇手打扱技投抗折抜択押抽拠拡括拮持指挑挙挟振捕捨掃掛探接控推掲描提換握揺損撃操支攻放敗教散数整敵敷文料斜断新方旋旗既日早昇明星映時普景智暗曲更書替最月有服望朝期木未末本札朱杏材束条来東松板析枚果枠柄染柔柘柱柳栞根格桁桂桃案棋植検楊楔楕楚楷楽榧構様樋標模権横樹機檀欄次欧欲止正歩歯歴死殊残段殺殿毎比毛気水求池決沈沢河沿法波注泳洋活派流浮消淡深添済減渡測湾満準滅滑漆演漢潰濃灰炮点無焦然照燃片版牙物特犬状狙狼猫獅獣率玉王珠現球理璧環生用由申画界略番異畳痛発登白的盃盟監盤目直相省真眼着瞬矢知短石砂研砲破碁確示祭禁私秒移程種稼積穴究空突窓窮立章端競笥第筆等筋答策算管節範粉粘精系紀約紋紗紙素索紫細終組経結絞統絵絶継続網総緑線練縁縛縞縦縫縮績繰罠罫置羅美義翻考者聞肢背胡胴能脈脚脱腕膠臣自至致興舞般良色艶苦茶草菱落葉薄藍虎行術衛衡衣表装裏裕補裸複西要覆見規視覚覧観角解触言計討記設訳証評詞試詰話詳誇誉認語誤説読誰調請論謎譜警譲護象豹貝負貴貼資質赤走起超越足距跡路跳躍身車軍転軽載輪辺込近返迫述迷追退送逃逆途通速連進遅遊過道達違遠選避還那部郭郷配酬重金銀鋭鋼録鍔鍮鍵鑑長閉開間関闘防限院陣除陥陰隅階際隠隣雅集離難青静面革韓音頂項順頑領頭題顔願類飛食飾首香馬駒骨高鳴麦麻黄黒黙鼠鼻齢龍！（）＋－／：＝？｜～";
+(window.IB || (window.IB = {})).BUILD = '2808ea957c';
 /* 駒の絵（案A：形で読む）
  * チェス・マークルック＝立体の駒の影絵、将棋＝五角形の木駒、象棋＝丸駒。
  * 持ち主は地の色（象牙／黒檀）、成りは朱の印（仕様決定6）。すべて viewBox 100×100、下端が台座。
@@ -6472,6 +6380,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   function circ(r, cy) { cy = cy || 50; return 'M' + (50 - r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0Z'; }
   // 彫った線：暗い線の下に明るい線を重ねる
   function engrave(d, c) { return '<path d="' + d + '" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" transform="translate(0 1.2)"/><path d="' + d + '" fill="none" stroke="' + c.line + '" stroke-width="2" opacity=".6"/>'; }
+  // 字形（glyphs.js の brush）にない字だけ使う書体名（読み込みはしない。icons.js の PIECE_FONT と同じ）
   var FONT = {
     shogi: "'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif",
     xiangqi: "'LXGW WenKai TC','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif"
@@ -6650,7 +6559,8 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
 // 軍のアイコン（駒を図案にした札）。viewBox 64×64。地は軍の色、図案は象牙、縁は金の細線
 (function (IB) {
   var IV = '#f7efdf', DK = '#2a211b', GD = '#e8c977';
-  // 駒の字の書体（無料の Google Fonts）。将棋＝筆文字、象棋・チャンギ＝毛筆の楷書
+  // 駒の字は衡山毛筆の字形（glyphs.js の brush）で描く。字形にない字だけ、下の書体名で端末の書体に任せる
+  // （Yuji Syuku・LXGW WenKai TC は読み込まない。入っていなければ明朝で出る）
   IB.PIECE_FONT = IB.PIECE_FONT || {
     shogi: { fam: "'Yuji Syuku','Shippori Mincho',serif", wt: '400' },
     kai: { fam: "'LXGW WenKai TC','Shippori Mincho',serif", wt: '700' }
@@ -6904,7 +6814,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
     if (pid === 'morris.man' && m.kind !== 'drop' && pos.sq.filter(function (q) { return q && q.owner === pos.turn && q.def.id === 'morris.man'; }).length === 3) {
       var adj = B.adj ? B.adj(m.from, m.to) : Math.max(Math.abs(dx), Math.abs(dy)) <= 1; if (!adj) ev.push('morrisFly');
     }
-    if (a === 'agon' && (m.kind === 'push' || (m.pushTo !== undefined && m.pushTo !== null))) ev.push('agonExile');
+    if (a === 'agon' && m.kind === 'push') ev.push('agonExile');
     if ((pid === 'jungle.lion' || pid === 'jungle.tiger') && Math.abs(dx) + Math.abs(dy) > 1) ev.push('lionLeap');
     if (p && (p.def.roles || []).indexOf('PAWN_LINE') >= 0 && capd.some(function (d) { return d.value >= 500; })) ev.push('giantKiller');
     if (capd.some(function (d) { return d.royal; })) ev.push('regicide');
@@ -7008,11 +6918,11 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
 })(globalThis.IB = globalThis.IB || {});
 
 // ============================================================
-// 音（効果音。BGM は後で足す）（仕様決定87）
+// 音（効果音＝仕様決定87・88、BGM＝仕様決定89）
 // - Web Audio で鳴らす。スマホは最初に画面に触れるまで音が出せないので、触れたときに用意する
-// - 音のファイルは img と同じく外に置く：snd/se/<名前>.mp3（assets/se から build.py が写す）
-// - ファイルがない・読めないときは、仮の音（その場で合成）を鳴らす。ファイルを置けば差し替わる
-// - 設定は store.sound = { mute, se }（0〜1）。保存の名前 ishu-banjou.v1 はそのまま
+// - 音のファイルは img と同じく外に置く：snd/se/<名前>.mp3・snd/bgm/<曲>.mp3（assets/se・assets/bgm から build.py が写す）
+// - 効果音のファイルがない・読めないときは、仮の音（その場で合成）を鳴らす
+// - 設定は store.sound = { mute, se, bgm, pick }（大きさは0〜1）。保存の名前 ishu-banjou.v1 はそのまま
 // ============================================================
 {
   const IB = globalThis.IB;
@@ -7040,7 +6950,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   let bgmBus = null;
   // 曲のファイルは小さめ（約 -23 LUFS）に作ってあるので、つまみの値に掛けて持ち上げる（つまみ0.6で約 -20 LUFS。仕様決定114）
   const BGM_GAIN = 2.5;
-  let ctx = null, master = null, lastErr = '', silent = null, ready = Promise.resolve();
+  let ctx = null, master = null, silent = null, ready = Promise.resolve();
   const buf = {}, tried = {}, last = {};
 
   const cfg = () => { const s = getStore(); return Object.assign({}, DEF, s.sound || {}); };
@@ -7057,7 +6967,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   function create() {
     if (ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) { lastErr = 'Web Audio なし'; return; }
+    if (!AC) return;   // Web Audio のない環境では鳴らさない
     ctx = new AC();
     master = ctx.createGain();
     master.gain.value = cfg().mute ? 0 : cfg().se;
@@ -7078,10 +6988,10 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
       if (!ctx) return;
       if (ctx.state !== 'running') {
         const r = ctx.resume();
-        if (r && r.catch) r.catch((e) => { lastErr = 'resume: ' + (e && e.message || e); });
+        if (r && r.catch) r.catch(() => { /* 再開できなければ次に触れたときにもう一度 */ });
         const s = ctx.createBufferSource(); s.buffer = silent; s.connect(ctx.destination); s.start(0);
       }
-    } catch (e) { lastErr = String(e && e.message || e); }
+    } catch (e) { /* 鳴らせない環境 */ }
   }
   ['pointerdown', 'touchend', 'pointerup', 'click', 'keydown'].forEach((t) => document.addEventListener(t, unlock, { capture: true, passive: true }));
   // 裏に回ったら止め、戻ったら起こす（鳴りかけの音が残らないように）
@@ -7196,7 +7106,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
     // 展開すると元のデータが使えなくなるので、写しを渡す（ファイルは手元に残して、捨てた曲もすぐ展開し直せる）
     return (bgmWait[name] = bgmFetch(name).then((a) => new Promise((ok, ng) => ctx.decodeAudioData(a.slice(0), ok, ng)))
       .then((b) => { bgmBuf[name] = { buf: b, start: BGM_LOOP[name] ? loopHead(b, BGM_LOOP[name], BGM_INTRO[name] || 0) : 0 }; delete bgmWait[name]; trim(); return bgmBuf[name]; })
-      .catch((e) => { delete bgmWait[name]; lastErr = 'bgm ' + name + ': ' + (e && e.message || e); return null; }));
+      .catch(() => { delete bgmWait[name]; return null; }));
   }
   // 頭の位置：ファイルの末尾には頭の1秒が足してあるので、t と t+一周 の波形が一致する t を探す
   function loopHead(b, sec, base) {
@@ -7262,7 +7172,6 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   function previewEnd() { if (!previewing) return; previewing = false; after = null; if (asked) bgm(asked[0], asked[1]); }
   // 設定を変えたあと、場面の曲を流し直す（好きな曲を選んでいればその曲が頭から）
   function reapply() { previewing = false; if (asked) bgm(asked[0], asked[1]); }
-  function bgmStop(t) { want = null; fadeOut(cur, t || 0.8); cur = null; }
   // 次に流れそうな曲を先に展開しておく（最近の2つまで）
   function prepare(name) {
     if (!name || !ctx) return;
@@ -7302,9 +7211,9 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   }
 
   // 読み込みの時点で用意して音の素材を読み始める（最初のボタン＝「はじめる」に間に合わせる）。鳴らせるのは触れてから
-  try { create(); } catch (e) { lastErr = String(e && e.message || e); }
+  try { create(); } catch (e) { /* 鳴らせない環境 */ }
 
-  IB.Sound = { get ready() { return ready; }, get previewing() { return previewing; }, prepare, bgm, preview, previewEnd, reapply, BGM_NAME, bgmLevel, jingle, bgmStop, bgmOn, regionOf, BGM_LOOP, REGION, get bgmNow() { return cur && cur.name; }, SE, play, moveBefore, moveSounds, cfg, set: setCfg, init(get, save) { getStore = get; saveStore = save; }, unlock };
+  IB.Sound = { get ready() { return ready; }, get previewing() { return previewing; }, prepare, bgm, preview, previewEnd, reapply, BGM_NAME, jingle, bgmOn, regionOf, BGM_LOOP, SE, play, moveBefore, moveSounds, cfg, set: setCfg, init(get, save) { getStore = get; saveStore = save; }, unlock };
 }
 
 // 駒の説明の「盤のルール」（仕様決定90）：選んだ駒に、今の盤と相手で当てはまるルールだけを出す
@@ -7439,7 +7348,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
     }
     return d;
   }
-  var uid = 0;
+  var uid = 0, sceneNo = 0;   // sceneNo：呼ぶたびに id の頭を変える（背景の飾り #deco と同じ id がぶつからないように）
   // 回転体の1段：側面（下は手前の弧、上は奥の弧）と上面
   function segment(pr, cx, base, sc, mat, topFace) {
     var R = pr.map(function (p) { return [cx + p[1] * sc, base - p[0] * sc]; });
@@ -7786,7 +7695,9 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
       '<radialGradient id="sc-light" cx=".5" cy=".18" r=".75"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".22"/><stop offset=".6" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="sc-vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>' +
       '</defs>';
-    return '<svg class="scene" viewBox="' + (vb || '0 -160 1600 1060') + '" preserveAspectRatio="' + (par || 'xMidYMax slice') + '" aria-hidden="true">' + defs + o + '</svg>';
+    // 同じページに静物が2つある（タイトルと背景の飾り）とき、id が同じだと色の参照が先に置かれた方（隠れた飾り）を指して、盤が暗く描かれる
+    var tag = 'sc' + (++sceneNo) + '-';
+    return ('<svg class="scene" viewBox="' + (vb || '0 -160 1600 1060') + '" preserveAspectRatio="' + (par || 'xMidYMax slice') + '" aria-hidden="true">' + defs + o + '</svg>').replace(/(id="|url\(#)sc-/g, '$1' + tag);
   };
 })(globalThis.IB = globalThis.IB || {});
 
@@ -8070,20 +7981,6 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   // 5×5の盤（ミニ将棋盤・セーガ盤）では、各軍はその縮小軍で戦う。画面では元の軍として選び、縮小軍のない軍は選べない
   const realArmy = (st, a) => !a || !IB.stages[st] || IB.stages[st].category !== 'small' ? a : a === 'shogi' ? 'minishogi' : IB.armies[a + '-mini'] ? a + '-mini' : null;
   const usableFor = (st, a, b) => { const x = realArmy(st, a), y = realArmy(st, b); return !!(x && y) && usable(st, x, y); };
-  const pieceCount = (army) => army.setup.rows.reduce((n, r) => n + r.filter(Boolean).length, 0);
-  const widthOf = (army) => Math.max(...army.setup.rows.map((r) => r.length));
-  // 軍の特徴：長距離・跳躍・地形に縛られる駒の枚数（原作配置の枚数で数える）
-  function features(army) {
-    const n = { long: 0, leap: 0, terr: 0 };
-    army.setup.rows.forEach((r) => r.forEach((id) => {
-      if (!id) return;
-      const d = IB.pieceDefs[army.prefix + id];
-      if (d.moves.some((p) => p.n === Infinity)) n.long++;
-      if (d.roles.includes('LEAPER')) n.leap++;
-      if (d.terrain) n.terr++;
-    }));
-    return [`長距離${n.long}`, n.leap && `跳躍${n.leap}`, n.terr && `地形${n.terr}`].filter(Boolean).join('・');
-  }
   // この盤での変化（原作との差・配置の工夫・警告）
   function changes(stageId, a, b) {
     const r = compat(stageId, a, b);
@@ -8091,14 +7988,6 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   }
 
   function newSeed() { return (Date.now() % 900000) + 100000; }
-  function seedFromInput(create) {
-    const el = $('optSeed'), v = el ? el.value.trim() : '';
-    if (/^\d+$/.test(v)) return +v;
-    if (!create) return null;
-    const s = newSeed();
-    if (el) el.value = s;
-    return s;
-  }
 
   // 隠し軍（カパブランカ軍）：勝ち抜き戦の10連勝で解放（盤も同時）。記録は localStorage の ib-unlocked（名前は変えない）
   const unlocked = (() => {
@@ -8115,7 +8004,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   // 自由対局を始める（先手・後手の決め方→配置の確認）
   function startFree() {
     GA_LAUNCH = null;
-    const seed = seedFromInput(true);
+    const seed = newSeed();
     Object.assign(store, { stageId: S.stageId, cpuArmy: S.cpuArmy, myArmy: S.myArmy, side: S.side, level: S.level, forms: S.forms, opp: S.opp });
     saveStore();
     const ss = S.opp === 'local' ? serSide() : null;   // 2本・3本勝負の2局目から：先後は交互、決勝局は作法（仕様決定101）
@@ -8214,7 +8103,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   // 戦績帳（仕様決定93）
   // store.rec = { games: [最近の対局（新しい順、最大100）], tot: {鍵: [勝, 分, 負]}, ga: {強さ|軍: 挑戦の回数} }
   // 合計は一覧を切り詰めても消えないよう別に持つ。軍は画面で選ぶ元の軍で数える（縮小軍＝元の軍）
-  // 一覧の対局は cfg と指し手を残す（あとで棋譜の再生につなぐ）
+  // 一覧の対局は cfg と指し手を残す（棋譜の再生に使う。仕様決定94）
   // ------------------------------------------------------------
   const REC = () => store.rec || (store.rec = { games: [], tot: {}, ga: {} });
   // 同じ端末の2人の対局を戦績に入れていた版の記録を取り除く（仕様決定102の変更）
@@ -9855,6 +9744,16 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
     showDialog(IB.GUIDE.termHTML(t.dataset.term) + '<button class="ghost term-close" data-act="close">閉じる</button>', true, 'term-dlg');
     const c = $('dlgBody').querySelector('.term-close'); if (c) c.focus({ preventScroll: true });
   }, true);
+  // 設定を開いているときに、右上の歯車（.hd-snd）をもう一度押したら閉じる。
+  // 設定は暗い幕のダイアログで歯車の上を覆うので、幕を押した位置が歯車の上かで見る
+  document.addEventListener('click', (e) => {
+    if (e.target !== $('dlg') || !$('dlgBody').querySelector('.snd-set, .credits')) return;
+    const onGear = [...document.querySelectorAll('.hd-snd')].some((b) => {
+      const r = b.getBoundingClientRect();
+      return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    });
+    if (onGear) hideDialog();
+  });
   function hideDialog() { $('dlg').classList.add('hidden'); $('dlg').classList.remove('sheet'); IB.Sound.previewEnd(); }   // 試し聞きは閉じたら場面の曲へ
 
   document.addEventListener('click', (e) => {
@@ -10031,8 +9930,8 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   if (document.fonts) document.fonts.ready.then(recalibrate);
 
   // ============================================================
-  // 対局の外の画面（ロード・タイトル・モード・盤・相手・自軍・対局準備・勝ち抜き戦・図鑑・結果）
-  // 見た目の考え方：対局卓の羅紗（深い青緑）に、各軍の旗（三角旗）と札（象牙の紙のカード）を並べた「盤上遊戯の祭り」
+  // 対局の外の画面（ロード・タイトル・遊び方・盤・相手・自軍・対局準備・勝ち抜き戦・ルールブック・実績と戦績・2本3本勝負・結果）
+  // 見た目：真鍮と羅紗（緑の羅紗の地、胡桃の板の見出しと札の枠、真鍮のボタン。仕様決定67）
   // 各軍には使い手のキャラクターがいて、説明役も兼ねる（img/c/軍/表情.webp）
   // ============================================================
   const CHAR = new Set(['agon', 'capablanca', 'checkers', 'chess', 'go', 'janggi', 'jungle', 'makruk', 'morris', 'reversi', 'shatranj', 'shogi', 'sittuyin', 'tafl', 'xiangqi']);
@@ -10311,6 +10210,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
       document.body.classList.add('in-menu');
       window.scrollTo(0, 0);
       applyStage();
+      if (cur.name === 'title') fitTitle(el);   // 広い画面の卓（html.stage）を外してから枠の形を測る
       const quiet = this.dir === 'none';   // オンラインのロビーの書き換え（動かさない）
       if (!quiet) enterAnim(el, this.dir || 'fade'); this.dir = 'fade';
       const h = el.querySelector('h1,h2');
@@ -10368,14 +10268,25 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
     }
   };
 
-  // タイトルは縦長・横長で組み方が違うので、向きが変わったら描き直す
-  let lastTall = null;
-  window.addEventListener('resize', () => {
-    const cur = NAV.stack[NAV.stack.length - 1], tall = innerHeight > innerWidth * 1.05;
-    if (cur && cur.name === 'title' && !$('scr').classList.contains('hidden') && lastTall !== null && tall !== lastTall) NAV.render();
-    lastTall = tall;
+  // タイトルの静物は、縦長（スマホ向けに組んだ配置を切り出す）と横長（全体を収める）の2通り。
+  // 縦長の配置は、静物の枠が横に広いと上下を大きく切り落として一部だけを拡大することになるので、
+  // 枠の横÷縦が 1.15 を超えたら横長の組み方に替える（PC の縦長の窓・タブレットの縦向き）
+  let titleWide = false, titleTimer = 0;
+  const titleTallWanted = () => innerHeight > innerWidth * 1.05;
+  function fitTitle(el) {
+    const sc = el.querySelector('.ttl.tall .ttl-scene');
+    if (!sc || sc.clientWidth / Math.max(1, sc.clientHeight) <= 1.15) return;
+    titleWide = true; el.innerHTML = SCREENS.title(); titleWide = false;
+  }
+  window.addEventListener('resize', () => {   // 窓の大きさが変わったら、落ち着いてから組み直す
+    clearTimeout(titleTimer);
+    titleTimer = setTimeout(() => {
+      const cur = NAV.stack[NAV.stack.length - 1], el = $('scr');
+      if (!cur || cur.name !== 'title' || el.classList.contains('hidden')) return;
+      const t = el.querySelector('.ttl'), now = t && t.classList.contains('tall');
+      if (titleTallWanted() || now) { el.innerHTML = SCREENS.title(); fitTitle(el); }
+    }, 150);
   });
-  lastTall = innerHeight > innerWidth * 1.05;
 
   // 共通の部品
   const hdr = (title, sub, steps) => `<header class="hd"><button class="back" data-nav="back" aria-label="戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>` +
@@ -10450,7 +10361,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   const bodyOf = (st) => IB.stages[st].summary.replace(/^(\d+×\d+(の交点)?|\d+路|24の点(と線)?|六角の\d+マス)(。|に)?/, '');
   // 手ごたえ（勝率表の見込みの得点率から。数字は出さない）
   // ------------------------------------------------------------
-  // キャラクターの台詞（仮。あとで監修）：軍ごとに口調を分ける
+  // キャラクターの台詞：軍ごとに口調を分ける（提供の台詞一覧から。仕様決定108）
   //   greet＝案内役のあいさつ、feel＝手ごたえ5段階（有利→不利）、win・lose・draw＝結果、
   //   check＝王手をかけた、checked＝王手をかけられた、threat＝王手に当たる迫り（四・巣に迫る）
   // ------------------------------------------------------------
@@ -10600,8 +10511,8 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   const SCREENS = {
     // タイトル：卓の上にいろいろな盤と駒が並ぶ静物と、ロゴ（キャラクターは出さない）
     title() {
-      const tall = innerHeight > innerWidth * 1.05;
-      // ロゴの下の枠に静物を置く（縦長は中央を切り出し、横長は全体を収める）
+      const tall = !titleWide && titleTallWanted();
+      // ロゴの下の枠に静物を置く（縦長は中央を切り出し、横長は全体を収める。どちらにするかは fitTitle で枠の形を見て決め直す）
       return `<div class="ttl${tall ? ' tall' : ' wide'}"><div class="ttl-in"><p class="tagline">世界の盤上遊戯、ここに集う</p>` +
         `<h1 class="logo-h" aria-label="万盤遊戯">${IB.LOGO}</h1>` +
         `<div class="ttl-scene">${tall ? IB.titleScene('348 -230 840 990', 'xMidYMax slice', true) : IB.titleScene('160 -70 1280 880', 'xMidYMid meet')}</div>` +
@@ -11052,9 +10963,6 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
       S.stageId = m.stage; S.cpuArmy = m.opp; S.myArmy = g.run.army;
       GA_LAUNCH = { level: g.run.level };
       ceremonyOpen(IB.ceremony(m.stage, m.seed), m.seed);
-    } else if (n === 'gaQuit') {
-      showDialog(`<p>挑戦をやめますか？ ここまでの${g.run.streak}連勝で記録します</p>` +
-        '<button class="go" data-nav="gaQuitYes">やめる</button><button class="ghost" data-act="close">続ける</button>');
     }
   });
   document.addEventListener('click', (e) => {
@@ -11108,12 +11016,6 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
     } else {
       pz.run.over = 'quit'; gaFinish(pz.run); gaNewRun();
     }
-  });
-  // ダイアログの中の「やめる」
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('#dlg [data-nav="gaQuitYes"]');
-    if (!t) return;
-    hideDialog(); const g = GA(); g.run.over = 'quit'; gaFinish(g.run); saveStore(); NAV.render();
   });
 
   // ------------------------------------------------------------
@@ -11274,7 +11176,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   // 部屋のサーバー（server/）は中継と控えだけ。ルールは両方の端末のエンジンで確かめる
   // 対局中の G.opp は 'net'。手番が相手なら、相手の指し手が届くのを待つ
   // ============================================================
-  // サーバーの場所（Cloudflare の workers.dev）。公開の前に決まったものに差し替える
+  // サーバーの場所（Cloudflare の workers.dev。仕様決定103。受け付ける接続元は公開のページと localhost だけ＝仕様決定113）
   const NET_URL = IB.NET_URL || 'https://banbanyugi-online.leonid-ex134.workers.dev';
   const NET_V = 'ib-' + (IB.BUILD || 'dev');   // 版がちがう相手とは対局しない（ルールの食い違いを防ぐ）
   // 持ち時間：盤ごとの1人の合計（分）。1手の上限は60秒。早指しは半分・30秒、じっくりは2倍・120秒
@@ -11670,7 +11572,7 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
     const chooser = k === 1 ? owner : pl.chooser === me;
     h += '<div class="net-rows">';
     const why = st.results.length && st.results[st.results.length - 1].winner ? '前の局で負けた側' : '前の局で選ばなかった側';
-    const bOk = NET.boardReady(), wishers = NET.wishers(), iWish = wishers.includes(me), my = NET.wishOf(me) || {};
+    const bOk = NET.boardReady(), wishers = NET.wishers(), iWish = wishers.includes(me);
     if (bOk) h += `<div class="orow"><span>盤</span><p class="net-v">${esc(IB.stages[stage].name)}<small>${esc(NET.boardWhy())}</small></p></div>`;
     else {
       // 希望の盤：決まるまで、ほかの人の希望は「決めました」だけ見せる
@@ -11730,7 +11632,6 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
   };
   // ロビーの操作
   function netNav(n, t) {
-    if (n === 'netOnline') { NET.err = ''; NAV.go('online'); return true; }
     if (n === 'netGo') { NET.send({ type: 'lobby', go: true }); return true; }
     if (n === 'netCreate') { NET.err = ''; S.opp = 'online'; NET.create().then(() => {}); NAV.go('lobby'); return true; }
     if (n === 'netJoin') {
@@ -11740,7 +11641,6 @@ IB.UI_CHARS = "　、。々〇「」〜あいぅうえおかがきぎくぐけ�
     }
     if (n === 'netLeave') { NET.leave(); NAV.stack = [{ name: 'menu' }]; NAV.render(); return true; }
     if (n === 'netBoard') { S.opp = 'online'; const w = NET.wishOf(NET.role); S.netNone = !!(w && w.ok && !w.st); S.stageId = (w && w.st) || (NET.st.results.length && NET.st.results[NET.st.results.length - 1].stageId) || S.stageId; NAV.go('board'); return true; }
-    if (n === 'netWishNone') { NET.send({ type: 'lobby', wish: { st: null, ok: true } }); return true; }
     if (n === 'netWishCancel') { const w = NET.wishOf(NET.role) || {}; NET.send({ type: 'lobby', wish: { st: w.st || null, ok: false } }); return true; }
     if (n === 'netBoardDone') {
       NET.send({ type: 'lobby', wish: { st: S.netNone ? null : S.stageId, ok: true } });
